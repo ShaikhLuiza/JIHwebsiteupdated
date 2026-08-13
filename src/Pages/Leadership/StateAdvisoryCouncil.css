@@ -1,0 +1,475 @@
+/* =========================================
+   STATE ADVISORY COUNCIL PAGE
+========================================= */
+
+.advisory-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #374151;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.advisory-hero {
+  position: relative;
+  overflow: hidden;
+  background: #063561;
+}
+
+.advisory-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to right,
+    #042746,
+    #063561,
+    #0b4b82
+  );
+}
+
+.advisory-hero-content {
+  position: relative;
+
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  padding: 80px 40px;
+}
+
+
+/* =========================================
+   HERO TEXT
+========================================= */
+
+.hero-label {
+  margin: 0 0 16px;
+
+  color: #b9d9f2;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.25em;
+
+  text-transform: uppercase;
+}
+
+.advisory-hero h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(40px, 5vw, 64px);
+
+  line-height: 1.1;
+
+  font-weight: 700;
+}
+
+.hero-description {
+  max-width: 750px;
+
+  margin: 20px 0 0;
+
+  color: #dbeafe;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   MAIN AREA
+========================================= */
+
+.advisory-main {
+  width: 100%;
+
+  padding: 70px 7%;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.advisory-content {
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.advisory-heading {
+  margin-bottom: 50px;
+
+  text-align: center;
+}
+
+.advisory-subheading {
+  margin: 0 0 8px;
+
+  color: #063561;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+.advisory-heading h2 {
+  max-width: 850px;
+
+  margin: 0 auto;
+
+  color: #063561;
+
+  font-size: clamp(30px, 4vw, 42px);
+
+  line-height: 1.25;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   HEADING LINE
+========================================= */
+
+.heading-line {
+  width: 65px;
+
+  height: 4px;
+
+  margin: 20px auto 0;
+
+  background: #063561;
+
+  border-radius: 10px;
+}
+
+
+/* =========================================
+   MEMBER GRID
+========================================= */
+
+.advisory-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 28px;
+}
+
+
+/* =========================================
+   MEMBER CARD
+========================================= */
+
+.advisory-card {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  min-height: 330px;
+
+  padding: 32px 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 18px;
+
+  text-align: center;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.05);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+/* =========================================
+   CARD TOP ACCENT
+========================================= */
+
+.advisory-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  height: 4px;
+
+  background: #063561;
+}
+
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.advisory-card:hover {
+  transform: translateY(-8px);
+
+  border-color: #b9d9f2;
+
+  box-shadow:
+    0 18px 35px rgba(6, 53, 97, 0.14);
+}
+
+
+/* =========================================
+   IMAGE WRAPPER
+========================================= */
+
+.member-image-wrapper {
+  width: 150px;
+
+  height: 150px;
+
+  margin-bottom: 25px;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   ACTUAL MEMBER IMAGE
+========================================= */
+
+.member-image {
+  width: 150px;
+
+  height: 150px;
+
+  display: block;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  border: 5px solid #e6f0f7;
+
+  box-shadow:
+    0 6px 18px rgba(6, 53, 97, 0.12);
+}
+
+
+/* =========================================
+   AVATAR PLACEHOLDER
+========================================= */
+
+.member-avatar {
+  width: 150px;
+
+  height: 150px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e8f2f8,
+      #cfe1ee
+    );
+
+  border: 5px solid #e6f0f7;
+
+  color: #063561;
+
+  font-size: 52px;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 6px 18px rgba(6, 53, 97, 0.12);
+}
+
+
+/* =========================================
+   MEMBER CONTENT
+========================================= */
+
+.member-content {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  width: 100%;
+}
+
+
+/* =========================================
+   MEMBER NAME
+========================================= */
+
+.member-content h3 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: 18px;
+
+  line-height: 1.5;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   MEMBER ROLE
+========================================= */
+
+.member-role {
+  display: inline-block;
+
+  margin-top: 10px;
+
+  padding: 5px 12px;
+
+  background: #eef5fa;
+
+  border-radius: 20px;
+
+  color: #0b4b82;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.04em;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .advisory-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+
+@media (max-width: 900px) {
+
+  .advisory-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 1024px) {
+
+  .advisory-hero-content {
+    padding: 70px 30px;
+  }
+
+  .advisory-main {
+    padding: 60px 5%;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .advisory-hero-content {
+    padding: 60px 24px;
+  }
+
+  .advisory-main {
+    padding: 45px 20px;
+  }
+
+  .advisory-grid {
+    grid-template-columns: 1fr;
+
+    gap: 22px;
+  }
+
+  .advisory-card {
+    min-height: 320px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .advisory-hero-content {
+    padding: 50px 20px;
+  }
+
+  .advisory-main {
+    padding: 40px 18px;
+  }
+
+  .advisory-heading h2 {
+    font-size: 28px;
+  }
+
+  .member-image-wrapper {
+    width: 135px;
+    height: 135px;
+  }
+
+  .member-image,
+  .member-avatar {
+    width: 135px;
+    height: 135px;
+  }
+
+  .member-avatar {
+    font-size: 46px;
+  }
+
+  .member-content h3 {
+    font-size: 17px;
+  }
+
+}

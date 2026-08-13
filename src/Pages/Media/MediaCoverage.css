@@ -1,0 +1,766 @@
+/* =========================================
+   MEDIA COVERAGE PAGE
+========================================= */
+
+.media-coverage-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #374151;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.media-coverage-hero {
+  position: relative;
+  overflow: hidden;
+  background: #063561;
+}
+
+.media-coverage-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to right,
+    #042746,
+    #063561,
+    #0b4b82
+  );
+}
+
+.media-coverage-hero-content {
+  position: relative;
+
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  padding: 80px 40px;
+}
+
+
+/* =========================================
+   HERO LABEL
+========================================= */
+
+.hero-label {
+  margin: 0 0 16px;
+
+  color: #b9d9f2;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.25em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   HERO TITLE
+========================================= */
+
+.media-coverage-hero h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(40px, 5vw, 64px);
+
+  line-height: 1.1;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   HERO DESCRIPTION
+========================================= */
+
+.hero-description {
+  max-width: 700px;
+
+  margin: 20px 0 0;
+
+  color: #dbeafe;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.media-coverage-main {
+  width: 100%;
+
+  padding: 60px 0;
+}
+
+
+/* =========================================
+   FULL WIDTH CARD
+========================================= */
+
+.media-coverage-card {
+  width: 100%;
+
+  margin: 0;
+
+  padding: 60px 7%;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 0;
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================================
+   SECTION
+========================================= */
+
+.media-coverage-section {
+  width: 100%;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+  margin-bottom: 40px;
+
+  padding-left: 20px;
+
+  border-left: 4px solid #063561;
+}
+
+
+/* =========================================
+   SECTION SUBHEADING
+========================================= */
+
+.section-subheading {
+  margin: 0 0 8px;
+
+  color: #063561;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+  line-height: 1.5;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.section-heading h2 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: clamp(30px, 4vw, 42px);
+
+  line-height: 1.2;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   IMAGE GRID
+========================================= */
+
+.media-coverage-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 28px;
+
+  width: 100%;
+}
+
+
+/* =========================================
+   IMAGE CARD
+========================================= */
+
+.media-coverage-image-card {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.media-coverage-image-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.media-coverage-image-card img {
+  display: block;
+
+  width: 100%;
+
+  height: 300px;
+
+  object-fit: cover;
+}
+
+
+/* =========================================
+   IMAGE HOVER OVERLAY
+========================================= */
+
+.image-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: rgba(6, 53, 97, 0.65);
+
+  opacity: 0;
+
+  transition: opacity 0.2s ease;
+}
+
+.media-coverage-image-card:hover .image-overlay {
+  opacity: 1;
+}
+
+.image-overlay span {
+  padding: 10px 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  border-radius: 6px;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.media-pagination {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 25px;
+
+  margin-top: 55px;
+}
+
+
+/* =========================================
+   PAGE NUMBERS
+========================================= */
+
+.pagination-pages {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+/* =========================================
+   PAGINATION BUTTONS
+========================================= */
+
+.pagination-button,
+.pagination-number {
+  border: 1px solid #d1d5db;
+
+  background: #ffffff;
+
+  color: #374151;
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   PREVIOUS / NEXT
+========================================= */
+
+.pagination-button {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  min-width: 115px;
+
+  padding: 11px 16px;
+
+  border-radius: 6px;
+}
+
+
+/* =========================================
+   NUMBER
+========================================= */
+
+.pagination-number {
+  width: 40px;
+
+  height: 40px;
+
+  border-radius: 6px;
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.pagination-button:hover:not(:disabled),
+.pagination-number:hover {
+  border-color: #063561;
+
+  color: #063561;
+}
+
+
+/* =========================================
+   ACTIVE PAGE
+========================================= */
+
+.pagination-number.active {
+  background: #063561;
+
+  border-color: #063561;
+
+  color: #ffffff;
+}
+
+
+/* =========================================
+   DISABLED
+========================================= */
+
+.pagination-button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.media-lightbox {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.88);
+
+  padding: 40px 90px;
+}
+
+
+/* =========================================
+   LIGHTBOX IMAGE CONTAINER
+========================================= */
+
+.lightbox-image-container {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  max-width: 85vw;
+
+  max-height: 90vh;
+}
+
+
+/* =========================================
+   LIGHTBOX IMAGE
+========================================= */
+
+.lightbox-image {
+  display: block;
+
+  max-width: 85vw;
+
+  max-height: 82vh;
+
+  width: auto;
+
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 4px;
+
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.lightbox-close {
+  position: absolute;
+
+  top: 20px;
+
+  right: 25px;
+
+  z-index: 1002;
+
+  width: 45px;
+
+  height: 45px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: #ffffff;
+
+  font-size: 32px;
+
+  font-weight: 300;
+
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+
+/* =========================================
+   PREVIOUS / NEXT ARROWS
+========================================= */
+
+.lightbox-arrow {
+  position: absolute;
+
+  top: 50%;
+
+  z-index: 1002;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 50px;
+
+  height: 50px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  color: #ffffff;
+
+  font-size: 26px;
+
+  cursor: pointer;
+
+  transform: translateY(-50%);
+
+  transition: background 0.2s ease;
+}
+
+.lightbox-arrow:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+
+/* =========================================
+   PREVIOUS
+========================================= */
+
+.lightbox-prev {
+  left: 25px;
+}
+
+
+/* =========================================
+   NEXT
+========================================= */
+
+.lightbox-next {
+  right: 25px;
+}
+
+
+/* =========================================
+   COUNTER
+========================================= */
+
+.lightbox-counter {
+  position: absolute;
+
+  bottom: -35px;
+
+  left: 50%;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  transform: translateX(-50%);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .media-coverage-hero-content {
+    padding: 70px 30px;
+  }
+
+  .media-coverage-card {
+    padding: 50px 5%;
+  }
+
+  .media-coverage-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+  }
+
+  .media-coverage-image-card img {
+    height: 240px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .media-coverage-hero-content {
+    padding: 60px 24px;
+  }
+
+  .media-coverage-main {
+    padding: 30px 0;
+  }
+
+  .media-coverage-card {
+    padding: 40px 24px;
+
+    border-left: none;
+
+    border-right: none;
+  }
+
+  .section-heading {
+    padding-left: 15px;
+  }
+
+  .media-coverage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+  }
+
+  .media-coverage-image-card img {
+    height: 220px;
+  }
+
+  .media-pagination {
+    gap: 15px;
+
+    flex-wrap: wrap;
+  }
+
+  .media-lightbox {
+    padding: 30px 60px;
+  }
+
+  .lightbox-image {
+    max-width: 80vw;
+
+    max-height: 80vh;
+  }
+
+  .lightbox-prev {
+    left: 10px;
+  }
+
+  .lightbox-next {
+    right: 10px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .media-coverage-hero-content {
+    padding: 50px 20px;
+  }
+
+  .media-coverage-card {
+    padding: 35px 18px;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .media-coverage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .media-coverage-image-card img {
+    height: auto;
+
+    max-height: 450px;
+  }
+
+  .pagination-button {
+    min-width: 95px;
+
+    padding: 10px 12px;
+  }
+
+  .pagination-number {
+    width: 36px;
+
+    height: 36px;
+  }
+
+  .media-lightbox {
+    padding: 20px 45px;
+  }
+
+  .lightbox-image {
+    max-width: 90vw;
+
+    max-height: 75vh;
+  }
+
+  .lightbox-arrow {
+    width: 40px;
+
+    height: 40px;
+
+    font-size: 20px;
+  }
+
+  .lightbox-close {
+    top: 12px;
+
+    right: 12px;
+
+    width: 40px;
+
+    height: 40px;
+
+    font-size: 28px;
+  }
+
+}

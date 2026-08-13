@@ -1,0 +1,785 @@
+/* =========================================
+   CONSTITUTION PAGE
+========================================= */
+
+.constitution-page {
+  min-height: 100vh;
+  background: #f5f8fb;
+  color: #374151;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.constitution-hero {
+  position: relative;
+  overflow: hidden;
+
+  background: #063561;
+}
+
+.constitution-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      110deg,
+      #032746 0%,
+      #063561 50%,
+      #0b4b82 100%
+    );
+}
+
+.constitution-hero-content {
+  position: relative;
+
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  padding: 85px 40px;
+}
+
+.constitution-hero-label {
+  margin: 0 0 15px;
+
+  color: #b9d9f2;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+
+  text-transform: uppercase;
+}
+
+.constitution-hero h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(38px, 5vw, 62px);
+
+  line-height: 1.12;
+
+  font-weight: 700;
+}
+
+.constitution-hero p:last-child {
+  max-width: 720px;
+
+  margin: 22px 0 0;
+
+  color: #dbeafe;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.constitution-main {
+  width: 100%;
+
+  padding: 70px 5%;
+}
+
+.constitution-container {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.constitution-heading {
+  text-align: center;
+
+  margin-bottom: 40px;
+}
+
+.constitution-eyebrow {
+  margin: 0 0 10px;
+
+  color: #0b4b82;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+}
+
+.constitution-heading h2 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: clamp(30px, 4vw, 44px);
+
+  line-height: 1.2;
+
+  font-weight: 700;
+}
+
+.constitution-heading-line {
+  width: 65px;
+  height: 4px;
+
+  margin: 18px auto 0;
+
+  background: #063561;
+
+  border-radius: 10px;
+}
+
+.constitution-intro {
+  max-width: 700px;
+
+  margin: 18px auto 0;
+
+  color: #6b7280;
+
+  font-size: 16px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.constitution-navigation {
+  display: grid;
+
+  grid-template-columns: repeat(5, 1fr);
+
+  gap: 12px;
+
+  margin-bottom: 30px;
+}
+
+
+/* =========================================
+   NAVIGATION BUTTON
+========================================= */
+
+.constitution-nav-button {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 70px;
+
+  padding: 12px 15px;
+
+  border: 1px solid #dce5ed;
+
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  color: #063561;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  font-family: inherit;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.constitution-nav-button:hover {
+  border-color: #9dbbd3;
+
+  background: #f7fbfe;
+
+  box-shadow: 0 5px 18px rgba(6, 53, 97, 0.08);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   ACTIVE BUTTON
+========================================= */
+
+.constitution-nav-button.active {
+  background: #063561;
+
+  border-color: #063561;
+
+  color: #ffffff;
+
+  box-shadow: 0 8px 22px rgba(6, 53, 97, 0.18);
+}
+
+.constitution-nav-button.active:hover {
+  background: #063561;
+
+  border-color: #063561;
+}
+
+
+/* =========================================
+   NAV NUMBER
+========================================= */
+
+.constitution-nav-number {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  background: #eaf3f9;
+
+  color: #063561;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.03em;
+}
+
+.constitution-nav-button.active
+.constitution-nav-number {
+  background: rgba(255, 255, 255, 0.15);
+
+  color: #ffffff;
+}
+
+
+/* =========================================
+   NAV TEXT
+========================================= */
+
+.constitution-nav-text {
+  font-size: 13px;
+
+  line-height: 1.4;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   CONSTITUTION CARD
+========================================= */
+
+.constitution-card {
+  width: 100%;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe7ee;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 30px rgba(6, 53, 97, 0.07);
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.constitution-card-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 30px 35px;
+}
+
+.constitution-card-label {
+  margin: 0 0 6px;
+
+  color: #6b89a2;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+.constitution-card-header h3 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: 28px;
+
+  line-height: 1.3;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   CARD NUMBER
+========================================= */
+
+.constitution-card-number {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: #063561;
+
+  color: #ffffff;
+
+  font-size: 16px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.constitution-card-divider {
+  width: 100%;
+
+  height: 1px;
+
+  background: #e5e7eb;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.constitution-content {
+  padding: 40px 45px 55px;
+}
+
+
+/* =========================================
+   ARTICLE
+========================================= */
+
+.constitution-article {
+  padding: 0 0 35px;
+
+  margin-bottom: 35px;
+
+  border-bottom: 1px solid #edf1f5;
+}
+
+.constitution-article:last-child {
+  margin-bottom: 0;
+
+  border-bottom: none;
+}
+
+.constitution-article h3 {
+  position: relative;
+
+  margin: 0 0 20px;
+
+  padding-left: 18px;
+
+  color: #063561;
+
+  font-size: 24px;
+
+  line-height: 1.4;
+
+  font-weight: 700;
+}
+
+.constitution-article h3::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 5px;
+
+  width: 4px;
+  height: 28px;
+
+  border-radius: 5px;
+
+  background: #063561;
+}
+
+
+/* =========================================
+   ARTICLE SUBHEADING
+========================================= */
+
+.constitution-article h4 {
+  margin: 25px 0 12px;
+
+  color: #0b4b82;
+
+  font-size: 17px;
+
+  line-height: 1.5;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   PARAGRAPHS
+========================================= */
+
+.constitution-article p {
+  margin: 0 0 17px;
+
+  color: #4b5563;
+
+  font-size: 16px;
+
+  line-height: 1.9;
+
+  text-align: left;
+}
+
+.constitution-article p:last-child {
+  margin-bottom: 0;
+}
+
+.constitution-article strong {
+  color: #063561;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   LISTS
+========================================= */
+
+.constitution-article ol {
+  margin: 15px 0 20px;
+
+  padding-left: 28px;
+
+  color: #4b5563;
+}
+
+.constitution-article li {
+  margin-bottom: 13px;
+
+  padding-left: 6px;
+
+  font-size: 16px;
+
+  line-height: 1.85;
+}
+
+.constitution-article li::marker {
+  color: #063561;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   NESTED LIST
+========================================= */
+
+.constitution-article ol ol {
+  margin-top: 12px;
+
+  margin-bottom: 5px;
+}
+
+.constitution-article ol ol li {
+  margin-bottom: 9px;
+}
+
+
+/* =========================================
+   SUB CLAUSE
+========================================= */
+
+.sub-clause {
+  margin: 15px 0 10px;
+
+  padding-left: 20px;
+
+  border-left: 3px solid #d5e5f0;
+}
+
+
+/* =========================================
+   NOTES
+========================================= */
+
+.constitution-note {
+  margin-top: 20px;
+
+  padding: 18px 20px;
+
+  background: #f3f8fc;
+
+  border-left: 4px solid #063561;
+
+  border-radius: 0 8px 8px 0;
+}
+
+.constitution-note p {
+  margin: 0 0 7px;
+
+  color: #5b7082;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+.constitution-note p:last-child {
+  margin-bottom: 0;
+}
+
+.constitution-note strong {
+  color: #063561;
+}
+
+
+/* =========================================
+   RESPONSIVE - 1200px
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .constitution-navigation {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - 900px
+========================================= */
+
+@media (max-width: 900px) {
+
+  .constitution-main {
+    padding: 60px 4%;
+  }
+
+  .constitution-navigation {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .constitution-content {
+    padding: 35px 30px 45px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - 768px
+========================================= */
+
+@media (max-width: 768px) {
+
+  .constitution-hero-content {
+    padding: 65px 25px;
+  }
+
+  .constitution-main {
+    padding: 50px 24px;
+  }
+
+  .constitution-heading {
+    margin-bottom: 30px;
+  }
+
+  .constitution-navigation {
+    grid-template-columns: 1fr;
+  }
+
+  .constitution-nav-button {
+    min-height: 62px;
+  }
+
+  .constitution-card-header {
+    padding: 25px 24px;
+  }
+
+  .constitution-card-header h3 {
+    font-size: 23px;
+  }
+
+  .constitution-card-number {
+    width: 48px;
+    height: 48px;
+  }
+
+  .constitution-content {
+    padding: 30px 24px 40px;
+  }
+
+  .constitution-article h3 {
+    font-size: 21px;
+  }
+
+  .constitution-article p,
+  .constitution-article li {
+    font-size: 15px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - 480px
+========================================= */
+
+@media (max-width: 480px) {
+
+  .constitution-hero-content {
+    padding: 55px 20px;
+  }
+
+  .constitution-hero h1 {
+    font-size: 35px;
+  }
+
+  .constitution-hero p:last-child {
+    font-size: 15px;
+  }
+
+  .constitution-main {
+    padding: 40px 18px;
+  }
+
+  .constitution-heading h2 {
+    font-size: 28px;
+  }
+
+  .constitution-intro {
+    font-size: 14px;
+  }
+
+  .constitution-nav-button {
+    padding: 11px 12px;
+  }
+
+  .constitution-nav-number {
+    width: 32px;
+    height: 32px;
+  }
+
+  .constitution-nav-text {
+    font-size: 12px;
+  }
+
+  .constitution-card {
+    border-radius: 12px;
+  }
+
+  .constitution-card-header {
+    padding: 22px 18px;
+  }
+
+  .constitution-card-header h3 {
+    font-size: 20px;
+  }
+
+  .constitution-card-number {
+    width: 44px;
+    height: 44px;
+
+    font-size: 13px;
+  }
+
+  .constitution-content {
+    padding: 25px 18px 35px;
+  }
+
+  .constitution-article {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+  }
+
+  .constitution-article h3 {
+    font-size: 19px;
+
+    padding-left: 14px;
+  }
+
+  .constitution-article h3::before {
+    width: 3px;
+    height: 23px;
+  }
+
+  .constitution-article h4 {
+    font-size: 16px;
+  }
+
+  .constitution-article p,
+  .constitution-article li {
+    font-size: 14px;
+
+    line-height: 1.8;
+  }
+
+  .constitution-article ol {
+    padding-left: 23px;
+  }
+
+  .sub-clause {
+    padding-left: 15px;
+  }
+
+}

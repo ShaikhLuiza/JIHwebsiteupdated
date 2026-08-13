@@ -1,0 +1,264 @@
+/* =========================================
+   OBJECTIVE AND METHODOLOGY PAGE
+========================================= */
+
+.objective-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #374151;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.objective-hero {
+  position: relative;
+  overflow: hidden;
+  background: #063561;
+}
+
+.objective-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    #042746,
+    #063561,
+    #0b4b82
+  );
+}
+
+.objective-hero-content {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+.hero-label {
+  margin: 0 0 16px;
+  color: #b9d9f2;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.objective-hero h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.hero-description {
+  max-width: 700px;
+  margin: 20px 0 0;
+  color: #dbeafe;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   MAIN AREA
+========================================= */
+
+.objective-main {
+  width: 100%;
+  padding: 60px 0;
+}
+
+
+/* =========================================
+   FULL WIDTH CARD
+========================================= */
+
+.objective-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 60px 7%;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.objective-section {
+  width: 100%;
+}
+
+.section-heading {
+  margin-bottom: 32px;
+  padding-left: 20px;
+  border-left: 4px solid #063561;
+}
+
+
+/* =========================================
+   SUBHEADING
+========================================= */
+
+.section-subheading {
+  margin: 0 0 8px;
+  color: #063561;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   MAIN HEADINGS
+========================================= */
+
+.section-heading h2 {
+  margin: 0;
+  color: #063561;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   PARAGRAPH CONTENT
+========================================= */
+
+.objective-text {
+  color: #4b5563;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.objective-text p {
+  margin: 0 0 24px;
+}
+
+.objective-text p:last-child {
+  margin-bottom: 0;
+}
+
+.objective-text em {
+  color: #063561;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.objective-divider {
+  width: 100%;
+  height: 1px;
+  margin: 60px 0;
+  background: #dbe3ea;
+}
+
+
+/* =========================================
+   END NOTE
+========================================= */
+
+.objective-note {
+  width: 100%;
+  margin-top: 60px;
+  padding: 28px 32px;
+  background: #eef5fa;
+  border: 1px solid #cfe3f2;
+  border-radius: 12px;
+}
+
+.objective-note p {
+  margin: 0;
+  color: #042746;
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .objective-hero-content {
+    padding: 70px 30px;
+  }
+
+  .objective-card {
+    padding: 50px 5%;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .objective-hero-content {
+    padding: 60px 24px;
+  }
+
+  .objective-main {
+    padding: 30px 0;
+  }
+
+  .objective-card {
+    padding: 40px 24px;
+    border-left: none;
+    border-right: none;
+  }
+
+  .section-heading {
+    padding-left: 15px;
+  }
+
+  .objective-divider {
+    margin: 45px 0;
+  }
+
+  .objective-text {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .objective-note {
+    padding: 24px 20px;
+    margin-top: 45px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .objective-hero-content {
+    padding: 50px 20px;
+  }
+
+  .objective-card {
+    padding: 35px 18px;
+  }
+
+  .objective-hero h1 {
+    font-size: 34px;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .objective-text {
+    font-size: 15px;
+  }
+}

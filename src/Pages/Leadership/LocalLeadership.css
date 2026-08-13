@@ -1,0 +1,599 @@
+/* =========================================
+   LOCAL LEADERSHIP PAGE
+========================================= */
+
+.local-leadership-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #374151;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.local-hero {
+  position: relative;
+  overflow: hidden;
+  background: #063561;
+}
+
+.local-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to right,
+    #042746,
+    #063561,
+    #0b4b82
+  );
+}
+
+.local-hero-content {
+  position: relative;
+
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  padding: 80px 40px;
+}
+
+
+/* =========================================
+   HERO TEXT
+========================================= */
+
+.hero-label {
+  margin: 0 0 16px;
+
+  color: #b9d9f2;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.25em;
+
+  text-transform: uppercase;
+}
+
+.local-hero h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(40px, 5vw, 64px);
+
+  line-height: 1.1;
+
+  font-weight: 700;
+}
+
+.hero-description {
+  max-width: 760px;
+
+  margin: 20px 0 0;
+
+  color: #dbeafe;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+.local-main {
+  width: 100%;
+
+  padding: 70px 6%;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.local-intro {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto 55px;
+
+  padding-left: 22px;
+
+  border-left: 5px solid #063561;
+}
+
+.local-subheading {
+  margin: 0 0 8px;
+
+  color: #063561;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+.local-intro h2 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: clamp(30px, 4vw, 42px);
+
+  line-height: 1.2;
+
+  font-weight: 700;
+}
+
+.local-intro > p:last-child {
+  max-width: 850px;
+
+  margin: 18px 0 0;
+
+  color: #6b7280;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   DISTRICT LIST
+========================================= */
+
+.district-list {
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 45px;
+}
+
+
+/* =========================================
+   DISTRICT CARD
+========================================= */
+
+.district-card {
+  width: 100%;
+
+  padding: 42px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce5ed;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 30px rgba(6, 53, 97, 0.07);
+}
+
+
+/* =========================================
+   DISTRICT HEADER
+========================================= */
+
+.district-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding-bottom: 28px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.district-header > div {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+
+/* =========================================
+   DISTRICT NUMBER
+========================================= */
+
+.district-number {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 14px;
+
+  background: #063561;
+
+  color: #ffffff;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 5px 15px rgba(6, 53, 97, 0.18);
+}
+
+
+/* =========================================
+   DISTRICT NAME
+========================================= */
+
+.district-header h2 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: clamp(25px, 3vw, 34px);
+
+  line-height: 1.3;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   NAZIM BOX
+========================================= */
+
+.nazim-box {
+  display: flex;
+
+  align-items: center;
+
+  margin-top: 30px;
+
+  padding: 24px 26px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eef6fb,
+      #f6fafd
+    );
+
+  border: 1px solid #cfe1ef;
+
+  border-radius: 14px;
+}
+
+.nazim-box span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #52708c;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+
+  text-transform: uppercase;
+}
+
+.nazim-box h3 {
+  margin: 0;
+
+  color: #042746;
+
+  font-size: 20px;
+
+  line-height: 1.5;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   LEADERSHIP GROUP
+========================================= */
+
+.leadership-group {
+  margin-top: 40px;
+}
+
+
+/* =========================================
+   GROUP HEADING
+========================================= */
+
+.group-heading {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 22px;
+
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.group-heading > span {
+  display: block;
+
+  width: 5px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  border-radius: 4px;
+
+  background: #063561;
+}
+
+.group-heading h3 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: 21px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   PEOPLE GRID
+========================================= */
+
+.people-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* =========================================
+   PERSON CARD
+========================================= */
+
+.person-card {
+  min-height: 82px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 18px 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e9ef;
+
+  border-radius: 12px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.person-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #a8c4da;
+
+  box-shadow:
+    0 8px 22px rgba(6, 53, 97, 0.09);
+}
+
+
+/* =========================================
+   PERSON INFORMATION
+========================================= */
+
+.person-info {
+  width: 100%;
+}
+
+.person-info h4 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: 16px;
+
+  line-height: 1.5;
+
+  font-weight: 700;
+}
+
+.person-info p {
+  margin: 5px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   EMPTY GROUP
+========================================= */
+
+.empty-group {
+  padding: 18px 20px;
+
+  color: #6b7280;
+
+  background: #f8fafc;
+
+  border: 1px dashed #d6e0e8;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+
+  .local-main {
+    padding: 60px 5%;
+  }
+
+  .people-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+  .local-hero-content {
+    padding: 60px 24px;
+  }
+
+  .local-main {
+    padding: 45px 24px;
+  }
+
+  .local-intro {
+    margin-bottom: 40px;
+
+    padding-left: 16px;
+  }
+
+  .district-list {
+    gap: 30px;
+  }
+
+  .district-card {
+    padding: 30px 24px;
+
+    border-radius: 15px;
+  }
+
+  .district-header {
+    align-items: flex-start;
+  }
+
+  .district-header h2 {
+    font-size: 26px;
+  }
+
+  .people-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .local-hero-content {
+    padding: 50px 20px;
+  }
+
+  .local-main {
+    padding: 35px 18px;
+  }
+
+  .local-intro h2 {
+    font-size: 28px;
+  }
+
+  .district-card {
+    padding: 24px 18px;
+  }
+
+  .district-header > div {
+    align-items: flex-start;
+  }
+
+  .district-number {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 11px;
+
+    font-size: 13px;
+  }
+
+  .district-header h2 {
+    font-size: 23px;
+  }
+
+  .nazim-box {
+    padding: 18px;
+  }
+
+  .nazim-box h3 {
+    font-size: 17px;
+  }
+
+  .leadership-group {
+    margin-top: 32px;
+  }
+
+  .group-heading h3 {
+    font-size: 19px;
+  }
+
+  .person-card {
+    min-height: 75px;
+
+    padding: 16px 18px;
+  }
+
+  .person-info h4 {
+    font-size: 15px;
+  }
+
+  .person-info p {
+    font-size: 13px;
+  }
+}

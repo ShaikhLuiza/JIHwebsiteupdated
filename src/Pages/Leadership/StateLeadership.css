@@ -1,0 +1,399 @@
+/* =========================================
+   STATE LEADERSHIP PAGE
+========================================= */
+
+.state-leadership-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #374151;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.leadership-hero {
+  position: relative;
+  overflow: hidden;
+  background: #063561;
+}
+
+.leadership-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to right,
+    #042746,
+    #063561,
+    #0b4b82
+  );
+}
+
+.leadership-hero-content {
+  position: relative;
+
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  padding: 80px 40px;
+}
+
+
+/* =========================================
+   HERO TEXT
+========================================= */
+
+.hero-label {
+  margin: 0 0 16px;
+
+  color: #b9d9f2;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.25em;
+
+  text-transform: uppercase;
+}
+
+.leadership-hero h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(40px, 5vw, 64px);
+
+  line-height: 1.1;
+
+  font-weight: 700;
+}
+
+.hero-description {
+  max-width: 700px;
+
+  margin: 20px 0 0;
+
+  color: #dbeafe;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   MAIN AREA
+========================================= */
+
+.leadership-main {
+  width: 100%;
+
+  padding: 70px 7%;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.leadership-content {
+  width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.leadership-heading {
+  margin-bottom: 45px;
+
+  text-align: center;
+}
+
+.leadership-subheading {
+  margin: 0 0 8px;
+
+  color: #063561;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+.leadership-heading h2 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: clamp(30px, 4vw, 42px);
+
+  line-height: 1.2;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   HEADING LINE
+========================================= */
+
+.heading-line {
+  width: 60px;
+  height: 4px;
+
+  margin: 20px auto 0;
+
+  background: #063561;
+
+  border-radius: 10px;
+}
+
+
+/* =========================================
+   LEADERS GRID
+========================================= */
+
+.leaders-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 28px;
+}
+
+
+/* =========================================
+   LEADER CARD
+========================================= */
+
+.leader-card {
+  position: relative;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.05);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.leader-card:hover {
+  transform: translateY(-8px);
+
+  border-color: #b9d9f2;
+
+  box-shadow:
+    0 15px 35px rgba(6, 53, 97, 0.15);
+}
+
+
+/* =========================================
+   IMAGE AREA
+========================================= */
+
+.leader-image-wrapper {
+  width: 100%;
+  height: 260px;
+
+  overflow: hidden;
+
+  background: #eef5fa;
+}
+
+
+/* =========================================
+   ACTUAL IMAGE
+========================================= */
+
+.leader-image {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  transition: transform 0.4s ease;
+}
+
+
+/* Image zoom on hover */
+
+.leader-card:hover .leader-image {
+  transform: scale(1.05);
+}
+
+
+/* =========================================
+   IMAGE PLACEHOLDER
+========================================= */
+
+.leader-image-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e8f1f7,
+      #d5e5f0
+    );
+
+  color: #063561;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.05em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.leader-card-content {
+  min-height: 145px;
+
+  padding: 25px 22px 28px;
+
+  text-align: center;
+}
+
+.leader-card-content h3 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: 19px;
+
+  line-height: 1.5;
+
+  font-weight: 700;
+}
+
+.leader-card-content p {
+  margin: 10px 0 0;
+
+  color: #6b7280;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  font-weight: 600;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .leaders-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 1024px) {
+
+  .leadership-hero-content {
+    padding: 70px 30px;
+  }
+
+  .leadership-main {
+    padding: 60px 5%;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .leadership-hero-content {
+    padding: 60px 24px;
+  }
+
+  .leadership-main {
+    padding: 45px 24px;
+  }
+
+  .leaders-grid {
+    grid-template-columns: 1fr;
+
+    gap: 22px;
+  }
+
+  .leader-image-wrapper {
+    height: 280px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .leadership-hero-content {
+    padding: 50px 20px;
+  }
+
+  .leadership-main {
+    padding: 40px 18px;
+  }
+
+  .leadership-heading h2 {
+    font-size: 28px;
+  }
+
+  .leader-image-wrapper {
+    height: 250px;
+  }
+
+  .leader-card-content {
+    padding: 22px 18px 25px;
+  }
+
+  .leader-card-content h3 {
+    font-size: 18px;
+  }
+
+}

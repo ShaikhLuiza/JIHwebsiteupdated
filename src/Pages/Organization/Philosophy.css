@@ -1,0 +1,318 @@
+/* =========================================
+   PHILOSOPHY PAGE
+========================================= */
+
+.philosophy-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #374151;
+}
+
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.philosophy-hero {
+  position: relative;
+  overflow: hidden;
+  background: #063561;
+}
+
+
+.philosophy-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    #042746,
+    #063561,
+    #0b4b82
+  );
+}
+
+
+.philosophy-hero-content {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+
+.philosophy-hero-label {
+  margin: 0 0 16px;
+  color: #b9d9f2;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+
+.philosophy-hero h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+
+.philosophy-hero-description {
+  max-width: 700px;
+  margin: 20px 0 0;
+  color: #dbeafe;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+
+
+/* =========================================
+   MAIN AREA
+========================================= */
+
+.philosophy-main {
+  width: 100%;
+  padding: 60px 0;
+}
+
+
+
+/* =========================================
+   FULL WIDTH CARD
+========================================= */
+
+.philosophy-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 60px 7%;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.philosophy-section {
+  width: 100%;
+}
+
+
+.philosophy-section-heading {
+  margin-bottom: 32px;
+  padding-left: 20px;
+  border-left: 4px solid #063561;
+}
+
+
+.philosophy-section-subheading {
+  margin: 0 0 8px;
+  color: #063561;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+
+.philosophy-section-heading h2 {
+  margin: 0;
+  color: #063561;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+
+
+/* =========================================
+   TEXT
+========================================= */
+
+.philosophy-text {
+  color: #4b5563;
+  font-size: 16px;
+  line-height: 2;
+}
+
+
+
+/* =========================================
+   PHILOSOPHY BULLET POINTS
+========================================= */
+
+.philosophy-list {
+  margin: 0;
+  padding-left: 32px;
+
+  list-style-type: disc;
+
+  color: #4b5563;
+  font-size: 16px;
+  line-height: 2;
+}
+
+
+.philosophy-list li {
+  margin-bottom: 24px;
+  padding-left: 10px;
+}
+
+
+.philosophy-list li:last-child {
+  margin-bottom: 0;
+}
+
+
+.philosophy-list li::marker {
+  color: #063561;
+  font-size: 1em;
+}
+
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.philosophy-divider {
+  width: 100%;
+  height: 1px;
+  margin: 60px 0;
+  background: #dbe3ea;
+}
+
+
+
+/* =========================================
+   END NOTE
+========================================= */
+
+.philosophy-note {
+  width: 100%;
+  margin-top: 60px;
+  padding: 28px 32px;
+  background: #eef5fa;
+  border: 1px solid #cfe3f2;
+  border-radius: 12px;
+}
+
+
+.philosophy-note p {
+  margin: 0;
+  color: #042746;
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .philosophy-hero-content {
+    padding: 70px 30px;
+  }
+
+
+  .philosophy-card {
+    padding: 50px 5%;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .philosophy-hero-content {
+    padding: 60px 24px;
+  }
+
+
+  .philosophy-main {
+    padding: 30px 0;
+  }
+
+
+  .philosophy-card {
+    padding: 40px 24px;
+    border-left: none;
+    border-right: none;
+  }
+
+
+  .philosophy-section-heading {
+    padding-left: 15px;
+  }
+
+
+  .philosophy-list {
+    padding-left: 26px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+
+  .philosophy-list li {
+    margin-bottom: 20px;
+    padding-left: 7px;
+  }
+
+
+  .philosophy-divider {
+    margin: 45px 0;
+  }
+
+
+  .philosophy-note {
+    padding: 24px 20px;
+    margin-top: 45px;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .philosophy-hero-content {
+    padding: 50px 20px;
+  }
+
+
+  .philosophy-card {
+    padding: 35px 18px;
+  }
+
+
+  .philosophy-section-heading h2 {
+    font-size: 28px;
+  }
+
+
+  .philosophy-list {
+    padding-left: 23px;
+    font-size: 15px;
+  }
+
+
+  .philosophy-list li {
+    padding-left: 5px;
+    margin-bottom: 18px;
+  }
+
+}

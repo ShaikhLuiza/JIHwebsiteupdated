@@ -1,0 +1,149 @@
+
+.videos-page {
+  min-height: calc(100vh - 80px);
+  width: 100%;
+  background: #f8fafc;
+  padding: 50px 20px 70px;
+}
+
+.videos-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* =========================
+   VIDEO CARD
+========================= */
+
+.video-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+/* =========================
+   VIDEO THUMBNAIL
+========================= */
+
+.video-thumbnail {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #e5e7eb;
+  text-decoration: none;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* =========================
+   PLAY BUTTON
+========================= */
+
+.video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #063561;
+}
+
+.video-play svg {
+  width: 28px;
+  height: 28px;
+  fill: #ffffff;
+  margin-left: 3px;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.video-content {
+  padding: 20px;
+}
+
+.video-content h2 {
+  margin: 0 0 16px;
+  color: #063561;
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+/* =========================
+   WATCH VIDEO
+========================= */
+
+.watch-video {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #063561;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.watch-video span {
+  font-size: 18px;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+  .videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .video-thumbnail {
+    height: 210px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 640px) {
+  .videos-page {
+    padding: 30px 16px 50px;
+  }
+
+  .videos-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .video-thumbnail {
+    height: 220px;
+  }
+
+  .video-content {
+    padding: 18px;
+  }
+}
