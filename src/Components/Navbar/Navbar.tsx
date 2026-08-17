@@ -1,31 +1,77 @@
-
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/logo/JIH-MH-Logo_small.png";
 
 const PRIMARY = "#063561";
-const PRIMARY_LIGHT = "#eef5fa";
 
 const Navbar: React.FC = () => {
+  const location = useLocation();
+
+  // =====================================================
+  // MENU STATES
+  // =====================================================
+
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  const [mobileOpenMenu, setMobileOpenMenu] =
+    useState<string | null>(null);
+
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // =====================================================
+  // CLOSE ALL MENUS
+  // =====================================================
 
   const closeMenus = () => {
     setOpenMenu(null);
+    setMobileOpenMenu(null);
     setMobileOpen(false);
   };
+
+  // =====================================================
+  // ACTIVE ROUTE HELPERS
+  // =====================================================
+
+  const isActive = (path: string) => {
+    if (path === "/") {
+      return location.pathname === "/";
+    }
+
+    return location.pathname.startsWith(path);
+  };
+
+  const isSectionActive = (section: string) => {
+    return location.pathname.startsWith(`/${section}`);
+  };
+
+  // =====================================================
+  // DESKTOP LINK CLASS
+  // =====================================================
+
+  const desktopLinkClass = (active: boolean) =>
+    `px-4 py-7 text-sm font-semibold transition-colors ${
+      active
+        ? "bg-[#eef5fa] text-[#063561]"
+        : "text-gray-700 hover:bg-[#eef5fa] hover:text-[#063561]"
+    }`;
+
+  // =====================================================
+  // HEADER
+  // =====================================================
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white">
 
-      {/* =========================
-          HEADER
-      ========================== */}
+      {/* =====================================================
+          HEADER INNER
+      ===================================================== */}
+
       <div className="mx-auto flex min-h-[80px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
-        {/* =========================
+        {/* =====================================================
             LOGO
-        ========================== */}
+        ===================================================== */}
+
         <Link
           to="/"
           onClick={closeMenus}
@@ -38,29 +84,38 @@ const Navbar: React.FC = () => {
           />
         </Link>
 
-        {/* =========================
+        {/* =====================================================
             DESKTOP NAVIGATION
-        ========================== */}
+        ===================================================== */}
+
         <nav className="hidden items-center lg:flex">
 
-          {/* Home */}
+          {/* =====================================================
+              HOME
+          ===================================================== */}
+
           <Link
             to="/"
             onClick={closeMenus}
-            className="px-4 py-7 text-sm font-semibold text-gray-700 hover:bg-[#eef5fa] hover:text-[#063561]"
+            className={desktopLinkClass(isActive("/"))}
           >
             Home
           </Link>
 
-          {/* Organization */}
+          {/* =====================================================
+              ORGANIZATION
+          ===================================================== */}
+
           <DesktopDropdown
             title="Organization"
             isOpen={openMenu === "organization"}
+            isActive={isSectionActive("organization")}
             onOpen={() => setOpenMenu("organization")}
             onClose={() => setOpenMenu(null)}
           >
             <DropdownLink
               to="/organization/history"
+              active={isActive("/organization/history")}
               onClick={closeMenus}
             >
               History
@@ -68,6 +123,7 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/organization/ideology"
+              active={isActive("/organization/ideology")}
               onClick={closeMenus}
             >
               Ideology
@@ -75,6 +131,7 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/organization/philosophy"
+              active={isActive("/organization/philosophy")}
               onClick={closeMenus}
             >
               Philosophy
@@ -82,6 +139,7 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/organization/legacy"
+              active={isActive("/organization/legacy")}
               onClick={closeMenus}
             >
               Legacy
@@ -89,6 +147,7 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/organization/values"
+              active={isActive("/organization/values")}
               onClick={closeMenus}
             >
               Values
@@ -96,6 +155,9 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/organization/objective-and-methodology"
+              active={isActive(
+                "/organization/objective-and-methodology"
+              )}
               onClick={closeMenus}
             >
               Objective and Methodology
@@ -103,21 +165,27 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/organization/constitution"
+              active={isActive("/organization/constitution")}
               onClick={closeMenus}
             >
               Constitution
             </DropdownLink>
           </DesktopDropdown>
 
-          {/* Leadership */}
+          {/* =====================================================
+              LEADERSHIP
+          ===================================================== */}
+
           <DesktopDropdown
             title="Leadership"
             isOpen={openMenu === "leadership"}
+            isActive={isSectionActive("leadership")}
             onOpen={() => setOpenMenu("leadership")}
             onClose={() => setOpenMenu(null)}
           >
             <DropdownLink
               to="/leadership/state-leadership"
+              active={isActive("/leadership/state-leadership")}
               onClick={closeMenus}
             >
               State Leadership
@@ -125,6 +193,9 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/leadership/state-advisory-council"
+              active={isActive(
+                "/leadership/state-advisory-council"
+              )}
               onClick={closeMenus}
             >
               State Advisory Council
@@ -132,6 +203,9 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/leadership/department-secretaries"
+              active={isActive(
+                "/leadership/department-secretaries"
+              )}
               onClick={closeMenus}
             >
               Department Secretaries
@@ -139,21 +213,27 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/leadership/local-leadership"
+              active={isActive("/leadership/local-leadership")}
               onClick={closeMenus}
             >
               Local Leadership
             </DropdownLink>
           </DesktopDropdown>
 
-          {/* Media */}
+          {/* =====================================================
+              MEDIA
+          ===================================================== */}
+
           <DesktopDropdown
             title="Media"
             isOpen={openMenu === "media"}
+            isActive={isSectionActive("media")}
             onOpen={() => setOpenMenu("media")}
             onClose={() => setOpenMenu(null)}
           >
             <DropdownLink
               to="/media/press-releases"
+              active={isActive("/media/press-releases")}
               onClick={closeMenus}
             >
               Press Releases
@@ -161,6 +241,7 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/media/zonal-activities"
+              active={isActive("/media/zonal-activities")}
               onClick={closeMenus}
             >
               Zonal Activities
@@ -168,6 +249,7 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/media/videos"
+              active={isActive("/media/videos")}
               onClick={closeMenus}
             >
               Videos
@@ -175,39 +257,45 @@ const Navbar: React.FC = () => {
 
             <DropdownLink
               to="/media/media-coverage"
+              active={isActive("/media/media-coverage")}
               onClick={closeMenus}
             >
               Media Coverage
             </DropdownLink>
           </DesktopDropdown>
 
-          {/* Publications */}
+          {/* =====================================================
+              PUBLICATIONS
+          ===================================================== */}
+
           <DesktopDropdown
             title="Publications"
             isOpen={openMenu === "publications"}
+            isActive={false}
             onOpen={() => setOpenMenu("publications")}
             onClose={() => setOpenMenu(null)}
           >
-            <DropdownLink
-              to="/publications/shodhan"
-              onClick={closeMenus}
-            >
+            <DisabledDropdownItem>
               Shodhan
-            </DropdownLink>
+            </DisabledDropdownItem>
 
-            <DropdownLink
-              to="/publications/nishan-e-raah"
-              onClick={closeMenus}
-            >
+            <DisabledDropdownItem>
               Nishan-E-Raah
-            </DropdownLink>
+            </DisabledDropdownItem>
           </DesktopDropdown>
 
-          {/* Desktop Contact */}
+          {/* =====================================================
+              CONTACT
+          ===================================================== */}
+
           <Link
             to="/contact"
             onClick={closeMenus}
-            className="ml-3 rounded-md px-5 py-3 text-sm font-semibold text-white"
+            className={`ml-3 rounded-md px-5 py-3 text-sm font-semibold ${
+              isActive("/contact")
+                ? "ring-2 ring-[#063561] ring-offset-2"
+                : ""
+            }`}
             style={{
               backgroundColor: PRIMARY,
               color: "#ffffff",
@@ -217,14 +305,23 @@ const Navbar: React.FC = () => {
           </Link>
         </nav>
 
-        {/* =========================
+        {/* =====================================================
             MOBILE MENU BUTTON
-        ========================== */}
+        ===================================================== */}
+
         <button
           type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={() => {
+            if (mobileOpen) {
+              setMobileOpen(false);
+              setMobileOpenMenu(null);
+            } else {
+              setMobileOpen(true);
+            }
+          }}
           className="rounded-md border border-gray-300 p-2 text-gray-700 lg:hidden"
           aria-label="Toggle navigation"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? (
             <svg
@@ -258,36 +355,50 @@ const Navbar: React.FC = () => {
         </button>
       </div>
 
-      {/* =========================
+      {/* =====================================================
           MOBILE NAVIGATION
-      ========================== */}
+      ===================================================== */}
+
       {mobileOpen && (
         <div className="border-t border-gray-200 bg-white lg:hidden">
+
           <div className="px-5 py-4">
 
-            {/* Home */}
+            {/* =====================================================
+                HOME
+            ===================================================== */}
+
             <Link
               to="/"
               onClick={closeMenus}
-              className="block border-b border-gray-100 py-4 font-semibold text-gray-700 hover:text-[#063561]"
+              className={`block border-b border-gray-100 py-4 ${
+                isActive("/")
+                  ? "font-bold text-[#063561]"
+                  : "font-semibold text-gray-700"
+              }`}
             >
               Home
             </Link>
 
-            {/* Organization */}
+            {/* =====================================================
+                ORGANIZATION
+            ===================================================== */}
+
             <MobileMenu
               title="Organization"
-              open={openMenu === "mobile-organization"}
+              open={mobileOpenMenu === "organization"}
+              active={isSectionActive("organization")}
               onClick={() =>
-                setOpenMenu(
-                  openMenu === "mobile-organization"
+                setMobileOpenMenu(
+                  mobileOpenMenu === "organization"
                     ? null
-                    : "mobile-organization"
+                    : "organization"
                 )
               }
             >
               <MobileLink
                 to="/organization/history"
+                active={isActive("/organization/history")}
                 onClick={closeMenus}
               >
                 History
@@ -295,6 +406,7 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/organization/ideology"
+                active={isActive("/organization/ideology")}
                 onClick={closeMenus}
               >
                 Ideology
@@ -302,6 +414,7 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/organization/philosophy"
+                active={isActive("/organization/philosophy")}
                 onClick={closeMenus}
               >
                 Philosophy
@@ -309,6 +422,7 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/organization/legacy"
+                active={isActive("/organization/legacy")}
                 onClick={closeMenus}
               >
                 Legacy
@@ -316,6 +430,7 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/organization/values"
+                active={isActive("/organization/values")}
                 onClick={closeMenus}
               >
                 Values
@@ -323,6 +438,9 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/organization/objective-and-methodology"
+                active={isActive(
+                  "/organization/objective-and-methodology"
+                )}
                 onClick={closeMenus}
               >
                 Objective and Methodology
@@ -330,26 +448,32 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/organization/constitution"
+                active={isActive("/organization/constitution")}
                 onClick={closeMenus}
               >
                 Constitution
               </MobileLink>
             </MobileMenu>
 
-            {/* Leadership */}
+            {/* =====================================================
+                LEADERSHIP
+            ===================================================== */}
+
             <MobileMenu
               title="Leadership"
-              open={openMenu === "mobile-leadership"}
+              open={mobileOpenMenu === "leadership"}
+              active={isSectionActive("leadership")}
               onClick={() =>
-                setOpenMenu(
-                  openMenu === "mobile-leadership"
+                setMobileOpenMenu(
+                  mobileOpenMenu === "leadership"
                     ? null
-                    : "mobile-leadership"
+                    : "leadership"
                 )
               }
             >
               <MobileLink
                 to="/leadership/state-leadership"
+                active={isActive("/leadership/state-leadership")}
                 onClick={closeMenus}
               >
                 State Leadership
@@ -357,6 +481,9 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/leadership/state-advisory-council"
+                active={isActive(
+                  "/leadership/state-advisory-council"
+                )}
                 onClick={closeMenus}
               >
                 State Advisory Council
@@ -364,6 +491,9 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/leadership/department-secretaries"
+                active={isActive(
+                  "/leadership/department-secretaries"
+                )}
                 onClick={closeMenus}
               >
                 Department Secretaries
@@ -371,26 +501,34 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/leadership/local-leadership"
+                active={isActive(
+                  "/leadership/local-leadership"
+                )}
                 onClick={closeMenus}
               >
                 Local Leadership
               </MobileLink>
             </MobileMenu>
 
-            {/* Media */}
+            {/* =====================================================
+                MEDIA
+            ===================================================== */}
+
             <MobileMenu
               title="Media"
-              open={openMenu === "mobile-media"}
+              open={mobileOpenMenu === "media"}
+              active={isSectionActive("media")}
               onClick={() =>
-                setOpenMenu(
-                  openMenu === "mobile-media"
+                setMobileOpenMenu(
+                  mobileOpenMenu === "media"
                     ? null
-                    : "mobile-media"
+                    : "media"
                 )
               }
             >
               <MobileLink
                 to="/media/press-releases"
+                active={isActive("/media/press-releases")}
                 onClick={closeMenus}
               >
                 Press Releases
@@ -398,6 +536,7 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/media/zonal-activities"
+                active={isActive("/media/zonal-activities")}
                 onClick={closeMenus}
               >
                 Zonal Activities
@@ -405,6 +544,7 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/media/videos"
+                active={isActive("/media/videos")}
                 onClick={closeMenus}
               >
                 Videos
@@ -412,44 +552,50 @@ const Navbar: React.FC = () => {
 
               <MobileLink
                 to="/media/media-coverage"
+                active={isActive("/media/media-coverage")}
                 onClick={closeMenus}
               >
                 Media Coverage
               </MobileLink>
             </MobileMenu>
 
-            {/* Publications */}
+            {/* =====================================================
+                PUBLICATIONS
+            ===================================================== */}
+
             <MobileMenu
               title="Publications"
-              open={openMenu === "mobile-publications"}
+              open={mobileOpenMenu === "publications"}
+              active={false}
               onClick={() =>
-                setOpenMenu(
-                  openMenu === "mobile-publications"
+                setMobileOpenMenu(
+                  mobileOpenMenu === "publications"
                     ? null
-                    : "mobile-publications"
+                    : "publications"
                 )
               }
             >
-              <MobileLink
-                to="/publications/shodhan"
-                onClick={closeMenus}
-              >
+              <DisabledMobileLink>
                 Shodhan
-              </MobileLink>
+              </DisabledMobileLink>
 
-              <MobileLink
-                to="/publications/nishan-e-raah"
-                onClick={closeMenus}
-              >
+              <DisabledMobileLink>
                 Nishan-E-Raah
-              </MobileLink>
+              </DisabledMobileLink>
             </MobileMenu>
 
-            {/* Mobile Contact */}
+            {/* =====================================================
+                CONTACT
+            ===================================================== */}
+
             <Link
               to="/contact"
               onClick={closeMenus}
-              className="mt-4 block rounded-md px-5 py-3 text-center font-semibold text-white"
+              className={`mt-4 block rounded-md px-5 py-3 text-center font-semibold text-white ${
+                isActive("/contact")
+                  ? "ring-2 ring-[#063561] ring-offset-2"
+                  : ""
+              }`}
               style={{
                 backgroundColor: PRIMARY,
                 color: "#ffffff",
@@ -457,6 +603,7 @@ const Navbar: React.FC = () => {
             >
               Contact
             </Link>
+
           </div>
         </div>
       )}
@@ -472,6 +619,7 @@ const Navbar: React.FC = () => {
 interface DesktopDropdownProps {
   title: string;
   isOpen: boolean;
+  isActive: boolean;
   onOpen: () => void;
   onClose: () => void;
   children: React.ReactNode;
@@ -480,6 +628,7 @@ interface DesktopDropdownProps {
 const DesktopDropdown: React.FC<DesktopDropdownProps> = ({
   title,
   isOpen,
+  isActive,
   onOpen,
   onClose,
   children,
@@ -492,13 +641,25 @@ const DesktopDropdown: React.FC<DesktopDropdownProps> = ({
     >
       <button
         type="button"
-        onClick={onOpen}
-        className="flex items-center gap-1 px-4 py-7 text-sm font-semibold text-gray-700 hover:bg-[#eef5fa] hover:text-[#063561]"
+        onClick={() => {
+          if (isOpen) {
+            onClose();
+          } else {
+            onOpen();
+          }
+        }}
+        className={`flex items-center gap-1 px-4 py-7 text-sm font-semibold ${
+          isActive
+            ? "bg-[#eef5fa] text-[#063561]"
+            : "text-gray-700 hover:bg-[#eef5fa] hover:text-[#063561]"
+        }`}
       >
         {title}
 
         <svg
-          className="h-4 w-4"
+          className={`h-4 w-4 transition-transform ${
+            isOpen ? "rotate-180" : ""
+          }`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -528,12 +689,14 @@ const DesktopDropdown: React.FC<DesktopDropdownProps> = ({
 
 interface DropdownLinkProps {
   to: string;
+  active: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }
 
 const DropdownLink: React.FC<DropdownLinkProps> = ({
   to,
+  active,
   onClick,
   children,
 }) => {
@@ -541,10 +704,40 @@ const DropdownLink: React.FC<DropdownLinkProps> = ({
     <Link
       to={to}
       onClick={onClick}
-      className="block px-5 py-3 text-sm font-medium text-gray-700 hover:bg-[#eef5fa] hover:text-[#063561]"
+      className={`block px-5 py-3 text-sm ${
+        active
+          ? "bg-[#eef5fa] font-semibold text-[#063561]"
+          : "font-medium text-gray-700 hover:bg-[#eef5fa] hover:text-[#063561]"
+      }`}
     >
       {children}
     </Link>
+  );
+};
+
+
+/* =====================================================
+   DISABLED DESKTOP DROPDOWN ITEM
+===================================================== */
+
+interface DisabledDropdownItemProps {
+  children: React.ReactNode;
+}
+
+const DisabledDropdownItem: React.FC<
+  DisabledDropdownItemProps
+> = ({ children }) => {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      }}
+      className="block w-full cursor-default px-5 py-3 text-left text-sm font-medium text-gray-400"
+    >
+      {children}
+    </button>
   );
 };
 
@@ -556,6 +749,7 @@ const DropdownLink: React.FC<DropdownLinkProps> = ({
 interface MobileMenuProps {
   title: string;
   open: boolean;
+  active: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }
@@ -563,22 +757,74 @@ interface MobileMenuProps {
 const MobileMenu: React.FC<MobileMenuProps> = ({
   title,
   open,
+  active,
   onClick,
   children,
 }) => {
   return (
-    <div className="border-b border-gray-100">
+    <div
+      className={`border-b border-gray-100 ${
+        active ? "bg-[#f8fbfd]" : ""
+      }`}
+    >
       <button
         type="button"
         onClick={onClick}
-        className="flex w-full items-center justify-between py-4 font-semibold text-gray-700 hover:text-[#063561]"
+        aria-expanded={open}
+        className={`flex w-full items-center justify-between py-4 ${
+          active
+            ? "font-bold text-[#063561]"
+            : "font-semibold text-gray-700"
+        }`}
       >
-        {title}
+        <span>{title}</span>
 
-        <span className="text-xl font-bold text-[#063561]">
-          {open ? "−" : "+"}
+        {/* =================================================
+            PLUS / MINUS ICON
+        ================================================= */}
+
+        <span
+          className={`flex h-7 w-7 items-center justify-center rounded-full text-[#063561] ${
+            open
+              ? "bg-[#eef5fa]"
+              : "bg-transparent"
+          }`}
+        >
+          {open ? (
+            <svg
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M5 12h14"
+              />
+            </svg>
+          ) : (
+            <svg
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 5v14M5 12h14"
+              />
+            </svg>
+          )}
         </span>
       </button>
+
+      {/* =================================================
+          SUBMENU
+      ================================================= */}
 
       {open && (
         <div className="pb-3 pl-4">
@@ -596,23 +842,62 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
 
 interface MobileLinkProps {
   to: string;
+  active: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }
 
 const MobileLink: React.FC<MobileLinkProps> = ({
   to,
+  active,
   onClick,
   children,
 }) => {
+
+  // IMPORTANT:
+  // This class is defined HERE.
+  // It is NOT dependent on a function inside Navbar.
+
+  const linkClass = `block py-2.5 text-sm ${
+    active
+      ? "font-semibold text-[#063561]"
+      : "text-gray-600 hover:text-[#063561]"
+  }`;
+
   return (
     <Link
       to={to}
       onClick={onClick}
-      className="block py-2.5 text-sm text-gray-600 hover:text-[#063561]"
+      className={linkClass}
     >
       {children}
     </Link>
+  );
+};
+
+
+/* =====================================================
+   DISABLED MOBILE LINK
+===================================================== */
+
+interface DisabledMobileLinkProps {
+  children: React.ReactNode;
+}
+
+const DisabledMobileLink: React.FC<
+  DisabledMobileLinkProps
+> = ({ children }) => {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      }}
+      className="block w-full cursor-default py-2.5 text-left text-sm text-gray-400"
+    >
+      {children}
+    </button>
   );
 };
 

@@ -1,144 +1,70 @@
-/* =========================================
+/* =====================================================
    MEDIA COVERAGE PAGE
-========================================= */
+===================================================== */
 
 .media-coverage-page {
+  width: 100%;
   min-height: 100vh;
+
+  overflow: hidden;
+
   background: #f8fafc;
   color: #374151;
 }
 
 
-/* =========================================
-   HERO
-========================================= */
-
-.media-coverage-hero {
-  position: relative;
-  overflow: hidden;
-  background: #063561;
-}
-
-.media-coverage-hero-overlay {
-  position: absolute;
-  inset: 0;
-
-  background: linear-gradient(
-    to right,
-    #042746,
-    #063561,
-    #0b4b82
-  );
-}
-
-.media-coverage-hero-content {
-  position: relative;
-
-  width: 100%;
-  max-width: 1400px;
-
-  margin: 0 auto;
-
-  padding: 80px 40px;
-}
-
-
-/* =========================================
-   HERO LABEL
-========================================= */
-
-.hero-label {
-  margin: 0 0 16px;
-
-  color: #b9d9f2;
-
-  font-size: 14px;
-  font-weight: 700;
-
-  letter-spacing: 0.25em;
-
-  text-transform: uppercase;
-}
-
-
-/* =========================================
-   HERO TITLE
-========================================= */
-
-.media-coverage-hero h1 {
-  margin: 0;
-
-  color: #ffffff;
-
-  font-size: clamp(40px, 5vw, 64px);
-
-  line-height: 1.1;
-
-  font-weight: 700;
-}
-
-
-/* =========================================
-   HERO DESCRIPTION
-========================================= */
-
-.hero-description {
-  max-width: 700px;
-
-  margin: 20px 0 0;
-
-  color: #dbeafe;
-
-  font-size: 18px;
-
-  line-height: 1.8;
-}
-
-
-/* =========================================
-   MAIN
-========================================= */
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
 
 .media-coverage-main {
   width: 100%;
 
-  padding: 60px 0;
+  padding: 80px 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f6fbfe 100%
+    );
 }
 
 
-/* =========================================
-   FULL WIDTH CARD
-========================================= */
+/* =====================================================
+   MEDIA COVERAGE CARD
+===================================================== */
 
 .media-coverage-card {
-  width: 100%;
+  width: min(1180px, calc(100% - 40px));
 
-  margin: 0;
+  margin: 0 auto;
 
-  padding: 60px 7%;
+  padding: 55px;
+
+  border: 1px solid #e2ebf0;
+
+  border-radius: 16px;
 
   background: #ffffff;
 
-  border: 1px solid #e5e7eb;
-
-  border-radius: 0;
-
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 10px 35px rgba(6, 53, 97, 0.07);
 }
 
 
-/* =========================================
+/* =====================================================
    SECTION
-========================================= */
+===================================================== */
 
 .media-coverage-section {
   width: 100%;
 }
 
 
-/* =========================================
+/* =====================================================
    SECTION HEADING
-========================================= */
+===================================================== */
 
 .section-heading {
   margin-bottom: 40px;
@@ -149,20 +75,20 @@
 }
 
 
-/* =========================================
+/* =====================================================
    SECTION SUBHEADING
-========================================= */
+===================================================== */
 
 .section-subheading {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 
-  color: #063561;
+  color: #1976b9;
 
-  font-size: 14px;
+  font-size: 13px;
 
-  font-weight: 700;
+  font-weight: 800;
 
-  letter-spacing: 0.15em;
+  letter-spacing: 2px;
 
   line-height: 1.5;
 
@@ -170,31 +96,32 @@
 }
 
 
-/* =========================================
+/* =====================================================
    SECTION TITLE
-========================================= */
+===================================================== */
 
 .section-heading h2 {
   margin: 0;
 
   color: #063561;
 
-  font-size: clamp(30px, 4vw, 42px);
+  font-size: 34px;
 
-  line-height: 1.2;
+  line-height: 1.25;
 
-  font-weight: 700;
+  font-weight: 800;
 }
 
 
-/* =========================================
+/* =====================================================
    IMAGE GRID
-========================================= */
+===================================================== */
 
 .media-coverage-grid {
   display: grid;
 
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
 
   gap: 28px;
 
@@ -202,9 +129,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    IMAGE CARD
-========================================= */
+===================================================== */
 
 .media-coverage-image-card {
   position: relative;
@@ -225,23 +152,26 @@
 
   cursor: pointer;
 
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.06);
 
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
+
 
 .media-coverage-image-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.12);
 }
 
 
-/* =========================================
+/* =====================================================
    IMAGE
-========================================= */
+===================================================== */
 
 .media-coverage-image-card img {
   display: block;
@@ -251,12 +181,20 @@
   height: 300px;
 
   object-fit: cover;
+
+  transition:
+    transform 0.35s ease;
 }
 
 
-/* =========================================
+.media-coverage-image-card:hover img {
+  transform: scale(1.04);
+}
+
+
+/* =====================================================
    IMAGE HOVER OVERLAY
-========================================= */
+===================================================== */
 
 .image-overlay {
   position: absolute;
@@ -269,21 +207,27 @@
 
   justify-content: center;
 
-  background: rgba(6, 53, 97, 0.65);
+  background:
+    rgba(6, 53, 97, 0.65);
 
   opacity: 0;
 
-  transition: opacity 0.2s ease;
+  transition:
+    opacity 0.25s ease;
 }
 
-.media-coverage-image-card:hover .image-overlay {
+
+.media-coverage-image-card:hover
+.image-overlay {
   opacity: 1;
 }
+
 
 .image-overlay span {
   padding: 10px 18px;
 
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid
+    rgba(255, 255, 255, 0.8);
 
   border-radius: 6px;
 
@@ -295,9 +239,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    PAGINATION
-========================================= */
+===================================================== */
 
 .media-pagination {
   display: flex;
@@ -312,9 +256,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    PAGE NUMBERS
-========================================= */
+===================================================== */
 
 .pagination-pages {
   display: flex;
@@ -325,9 +269,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    PAGINATION BUTTONS
-========================================= */
+===================================================== */
 
 .pagination-button,
 .pagination-number {
@@ -344,12 +288,15 @@
   font-size: 14px;
 
   font-weight: 600;
+
+  transition:
+    all 0.2s ease;
 }
 
 
-/* =========================================
+/* =====================================================
    PREVIOUS / NEXT
-========================================= */
+===================================================== */
 
 .pagination-button {
   display: flex;
@@ -368,9 +315,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    NUMBER
-========================================= */
+===================================================== */
 
 .pagination-number {
   width: 40px;
@@ -381,9 +328,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    HOVER
-========================================= */
+===================================================== */
 
 .pagination-button:hover:not(:disabled),
 .pagination-number:hover {
@@ -393,9 +340,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    ACTIVE PAGE
-========================================= */
+===================================================== */
 
 .pagination-number.active {
   background: #063561;
@@ -406,9 +353,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    DISABLED
-========================================= */
+===================================================== */
 
 .pagination-button:disabled {
   opacity: 0.45;
@@ -417,9 +364,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    LIGHTBOX
-========================================= */
+===================================================== */
 
 .media-lightbox {
   position: fixed;
@@ -434,15 +381,16 @@
 
   justify-content: center;
 
-  background: rgba(0, 0, 0, 0.88);
+  background:
+    rgba(0, 0, 0, 0.88);
 
   padding: 40px 90px;
 }
 
 
-/* =========================================
+/* =====================================================
    LIGHTBOX IMAGE CONTAINER
-========================================= */
+===================================================== */
 
 .lightbox-image-container {
   position: relative;
@@ -459,9 +407,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    LIGHTBOX IMAGE
-========================================= */
+===================================================== */
 
 .lightbox-image {
   display: block;
@@ -478,13 +426,14 @@
 
   border-radius: 4px;
 
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.4);
 }
 
 
-/* =========================================
+/* =====================================================
    CLOSE BUTTON
-========================================= */
+===================================================== */
 
 .lightbox-close {
   position: absolute;
@@ -503,7 +452,8 @@
 
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.12);
+  background:
+    rgba(255, 255, 255, 0.12);
 
   color: #ffffff;
 
@@ -514,16 +464,21 @@
   line-height: 1;
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease;
 }
+
 
 .lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background:
+    rgba(255, 255, 255, 0.25);
 }
 
 
-/* =========================================
+/* =====================================================
    PREVIOUS / NEXT ARROWS
-========================================= */
+===================================================== */
 
 .lightbox-arrow {
   position: absolute;
@@ -546,7 +501,8 @@
 
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.15);
+  background:
+    rgba(255, 255, 255, 0.15);
 
   color: #ffffff;
 
@@ -556,35 +512,38 @@
 
   transform: translateY(-50%);
 
-  transition: background 0.2s ease;
+  transition:
+    background 0.2s ease;
 }
+
 
 .lightbox-arrow:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background:
+    rgba(255, 255, 255, 0.3);
 }
 
 
-/* =========================================
+/* =====================================================
    PREVIOUS
-========================================= */
+===================================================== */
 
 .lightbox-prev {
   left: 25px;
 }
 
 
-/* =========================================
+/* =====================================================
    NEXT
-========================================= */
+===================================================== */
 
 .lightbox-next {
   right: 25px;
 }
 
 
-/* =========================================
+/* =====================================================
    COUNTER
-========================================= */
+===================================================== */
 
 .lightbox-counter {
   position: absolute;
@@ -599,26 +558,28 @@
 
   font-size: 14px;
 
-  transform: translateX(-50%);
+  transform:
+    translateX(-50%);
 }
 
 
-/* =========================================
+/* =====================================================
    TABLET
-========================================= */
+===================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1000px) {
 
-  .media-coverage-hero-content {
-    padding: 70px 30px;
+  .media-coverage-main {
+    padding: 65px 0;
   }
 
   .media-coverage-card {
-    padding: 50px 5%;
+    padding: 45px;
   }
 
   .media-coverage-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
 
     gap: 20px;
   }
@@ -630,34 +591,38 @@
 }
 
 
-/* =========================================
+/* =====================================================
    MOBILE
-========================================= */
+===================================================== */
 
-@media (max-width: 768px) {
-
-  .media-coverage-hero-content {
-    padding: 60px 24px;
-  }
+@media (max-width: 700px) {
 
   .media-coverage-main {
-    padding: 30px 0;
+    padding: 55px 0;
   }
 
   .media-coverage-card {
-    padding: 40px 24px;
+    width:
+      min(100% - 28px, 1180px);
 
-    border-left: none;
+    padding: 30px 22px;
 
-    border-right: none;
+    border-radius: 12px;
   }
 
   .section-heading {
+    margin-bottom: 30px;
+
     padding-left: 15px;
   }
 
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
   .media-coverage-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
 
     gap: 18px;
   }
@@ -693,22 +658,22 @@
 }
 
 
-/* =========================================
+/* =====================================================
    SMALL MOBILE
-========================================= */
+===================================================== */
 
-@media (max-width: 480px) {
+@media (max-width: 430px) {
 
-  .media-coverage-hero-content {
-    padding: 50px 20px;
+  .media-coverage-main {
+    padding: 45px 0;
   }
 
   .media-coverage-card {
-    padding: 35px 18px;
+    padding: 25px 18px;
   }
 
   .section-heading h2 {
-    font-size: 28px;
+    font-size: 25px;
   }
 
   .media-coverage-grid {

@@ -20,48 +20,57 @@ import LocalLeadership from "../Pages/Leadership/LocalLeadership";
 
 // Media
 import PressReleases from "../Pages/Media/PressReleases";
+import PressReleaseDetails from "../Pages/Media/PressReleaseDetails";
 import ZonalActivities from "../Pages/Media/ZonalActivities";
+import ZonalActivityDetail from "../Pages/Media/ZonalActivityDetail";
 import Videos from "../Pages/Media/Videos";
 import MediaCoverage from "../Pages/Media/MediaCoverage";
-
-// Publications
-import Shodhan from "../Pages/Publications/Shodhan";
-import NishanERaah from "../Pages/Publications/NishanERaah";
 
 // Contact
 import Contact from "../Pages/Contact";
 
-const NotFound: React.FC = () => {
-  return (
-    <div className="not-found-page">
-      <div className="not-found-content">
-        <h1>404</h1>
-        <h2>Page Not Found</h2>
-        <p>The page you are looking for does not exist.</p>
-      </div>
-    </div>
-  );
-};
-
 const AppRoutes: React.FC = () => {
   return (
     <Routes>
-      {/* Home */}
-      <Route path="/" element={<Home />} />
 
-      {/* Organization */}
-      <Route path="/organization/history" element={<History />} />
+      {/* =========================
+          HOME
+      ========================== */}
 
-      <Route path="/organization/ideology" element={<Ideology />} />
+      <Route
+        path="/"
+        element={<Home />}
+      />
+
+
+      {/* =========================
+          ORGANIZATION
+      ========================== */}
+
+      <Route
+        path="/organization/history"
+        element={<History />}
+      />
+
+      <Route
+        path="/organization/ideology"
+        element={<Ideology />}
+      />
 
       <Route
         path="/organization/philosophy"
         element={<Philosophy />}
       />
 
-      <Route path="/organization/legacy" element={<Legacy />} />
+      <Route
+        path="/organization/legacy"
+        element={<Legacy />}
+      />
 
-      <Route path="/organization/values" element={<Values />} />
+      <Route
+        path="/organization/values"
+        element={<Values />}
+      />
 
       <Route
         path="/organization/objective-and-methodology"
@@ -73,7 +82,11 @@ const AppRoutes: React.FC = () => {
         element={<Constitution />}
       />
 
-      {/* Leadership */}
+
+      {/* =========================
+          LEADERSHIP
+      ========================== */}
+
       <Route
         path="/leadership/state-leadership"
         element={<StateLeadership />}
@@ -94,15 +107,29 @@ const AppRoutes: React.FC = () => {
         element={<LocalLeadership />}
       />
 
-      {/* Media */}
+
+      {/* =========================
+          MEDIA
+      ========================== */}
+
       <Route
         path="/media/press-releases"
         element={<PressReleases />}
       />
 
       <Route
+        path="/media/press-releases/:id"
+        element={<PressReleaseDetails />}
+      />
+
+      <Route
         path="/media/zonal-activities"
         element={<ZonalActivities />}
+      />
+
+      <Route
+        path="/media/zonal-activities/:activityId"
+        element={<ZonalActivityDetail />}
       />
 
       <Route
@@ -115,22 +142,16 @@ const AppRoutes: React.FC = () => {
         element={<MediaCoverage />}
       />
 
-      {/* Publications */}
-      <Route
-        path="/publications/shodhan"
-        element={<Shodhan />}
-      />
+
+      {/* =========================
+          CONTACT
+      ========================== */}
 
       <Route
-        path="/publications/nishan-e-raah"
-        element={<NishanERaah />}
+        path="/contact"
+        element={<Contact />}
       />
 
-      {/* Contact */}
-      <Route path="/contact" element={<Contact />} />
-
-      {/* 404 */}
-      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

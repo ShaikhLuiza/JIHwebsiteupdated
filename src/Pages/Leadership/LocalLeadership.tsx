@@ -1,6 +1,9 @@
 import React from "react";
 import "./LocalLeadership.css";
 
+import PageHero from "../../components/PageHero/PageHero";
+import heroImage from "../../assets/home/hero.png";
+
 interface Person {
   name: string;
   location: string;
@@ -534,11 +537,7 @@ const districts: District[] = [
 
 const PersonCards: React.FC<{ people: Person[] }> = ({ people }) => {
   if (people.length === 0) {
-    return (
-      <div className="empty-group">
-        No members listed.
-      </div>
-    );
+    return <div className="empty-group">No members listed.</div>;
   }
 
   return (
@@ -563,28 +562,22 @@ const LocalLeadership: React.FC = () => {
     <div className="local-leadership-page">
 
       {/* =========================================
-          HERO
-      ========================================= */}
+          PAGE HEADER
+          SAME HERO AS HISTORY
+      ========================================== */}
 
-      <section className="local-hero">
-        <div className="local-hero-overlay" />
-
-        <div className="local-hero-content">
-          <p className="hero-label">Leadership</p>
-
-          <h1>Local Leadership</h1>
-
-          <p className="hero-description">
-            Meet the local leadership and organizational representatives
-            across Maharashtra.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={heroImage}
+       
+        title="Local Leadership"
+        breadcrumb="Home / Local Leadership"
+        alt="Jamaat-e-Islami Hind Maharashtra"
+      />
 
 
       {/* =========================================
           MAIN
-      ========================================= */}
+      ========================================== */}
 
       <main className="local-main">
 
@@ -610,7 +603,7 @@ const LocalLeadership: React.FC = () => {
 
         {/* =========================================
             DISTRICTS
-        ========================================= */}
+        ========================================== */}
 
         <section className="district-list">
 
@@ -645,6 +638,7 @@ const LocalLeadership: React.FC = () => {
               <div className="nazim-box">
 
                 <div>
+
                   <span>
                     Nazim-e-Zila
                   </span>
@@ -652,6 +646,7 @@ const LocalLeadership: React.FC = () => {
                   <h3>
                     {district.nazim}
                   </h3>
+
                 </div>
 
               </div>

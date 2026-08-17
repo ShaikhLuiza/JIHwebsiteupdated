@@ -1,287 +1,256 @@
-
-/* =========================================
+/* =====================================================
    IDEOLOGY PAGE
-========================================= */
+===================================================== */
 
 .ideology-page {
-  min-height: 100vh;
-  background: #f8fafc;
-  color: #374151;
-}
-
-
-
-/* =========================================
-   HERO
-========================================= */
-
-.ideology-hero {
-  position: relative;
-  overflow: hidden;
-  background: #063561;
-}
-
-
-.ideology-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    #042746,
-    #063561,
-    #0b4b82
-  );
-}
-
-
-.ideology-hero-content {
-  position: relative;
   width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 80px 40px;
+  overflow: hidden;
+
+  background: #ffffff;
+  color: #243447;
 }
 
 
-.ideology-hero-label {
-  margin: 0 0 16px;
-  color: #b9d9f2;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-}
-
-
-.ideology-hero h1 {
-  margin: 0;
-  color: #ffffff;
-  font-size: clamp(40px, 5vw, 64px);
-  line-height: 1.1;
-  font-weight: 700;
-}
-
-
-.ideology-hero-description {
-  max-width: 700px;
-  margin: 20px 0 0;
-  color: #dbeafe;
-  font-size: 18px;
-  line-height: 1.8;
-}
-
-
-
-/* =========================================
-   MAIN AREA
-========================================= */
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
 
 .ideology-main {
   width: 100%;
-  padding: 60px 0;
+  padding: 70px 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f6fbfe 100%
+    );
 }
 
 
-
-/* =========================================
-   FULL WIDTH CARD
-========================================= */
+/* =====================================================
+   FULL WIDTH IDEOLOGY CONTENT
+===================================================== */
 
 .ideology-card {
   width: 100%;
   max-width: none;
+
   margin: 0;
+
   padding: 60px 7%;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+
+  border: none;
   border-radius: 0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+
+  background: #ffffff;
+
+  box-shadow:
+    0 10px 35px rgba(6, 53, 97, 0.06);
 }
 
 
-
-/* =========================================
-   SECTIONS
-========================================= */
+/* =====================================================
+   IDEOLOGY SECTIONS
+===================================================== */
 
 .ideology-section {
   width: 100%;
+  max-width: 1400px;
+
+  margin: 0 auto;
 }
 
 
-.ideology-section-heading {
-  margin-bottom: 32px;
-  padding-left: 20px;
-  border-left: 4px solid #063561;
+/* =====================================================
+   SECTION HEADING
+===================================================== */
+
+.section-heading {
+  margin-bottom: 30px;
 }
 
 
+/* =====================================================
+   SECTION SUBHEADING
+===================================================== */
 
-/* Main subheading */
+.section-subheading {
+  margin: 0 0 10px;
 
-.ideology-section-subheading {
-  margin: 0 0 8px;
-  color: #063561;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  line-height: 1.5;
+  color: #1976b9;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
   text-transform: uppercase;
 }
 
 
+/* =====================================================
+   SECTION MAIN HEADING
+===================================================== */
 
-/* Main page headings */
-
-.ideology-section-heading h2 {
+.section-heading h2 {
   margin: 0;
+
   color: #063561;
-  font-size: clamp(30px, 4vw, 42px);
-  line-height: 1.2;
+
+  font-size: 34px;
+
+  line-height: 1.25;
+
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   IDEOLOGY TEXT
+===================================================== */
+
+.ideology-text {
+  width: 100%;
+}
+
+
+/* =====================================================
+   PARAGRAPHS
+===================================================== */
+
+.ideology-text p {
+  margin: 0;
+
+  color: #5f7180;
+
+  font-size: 17px;
+
+  line-height: 2;
+
+  text-align: justify;
+
+  white-space: pre-line;
+}
+
+
+/* =====================================================
+   EMPHASIZED TEXT
+===================================================== */
+
+.ideology-text em {
+  color: #063561;
+
   font-weight: 700;
 }
 
 
-
-/* =========================================
-   PARAGRAPH CONTENT
-========================================= */
-
-.ideology-text {
-  color: #4b5563;
-  font-size: 16px;
-  line-height: 2;
-}
-
-
-.ideology-text p {
-  margin: 0 0 24px;
-}
-
-
-.ideology-text p:last-child {
-  margin-bottom: 0;
-}
-
-
-.ideology-text em {
-  color: #063561;
-  font-weight: 600;
-}
-
-
-
-/* =========================================
+/* =====================================================
    DIVIDER
-========================================= */
+===================================================== */
 
 .ideology-divider {
   width: 100%;
+  max-width: 1400px;
+
   height: 1px;
-  margin: 60px 0;
-  background: #dbe3ea;
+
+  margin: 60px auto;
+
+  background: #dfe8ed;
 }
 
 
+/* =====================================================
+   TABLET
+===================================================== */
 
-/* =========================================
-   END NOTE
-========================================= */
+@media (max-width: 1000px) {
 
-.ideology-note {
-  width: 100%;
-  margin-top: 60px;
-  padding: 28px 32px;
-  background: #eef5fa;
-  border: 1px solid #cfe3f2;
-  border-radius: 12px;
-}
-
-
-.ideology-note p {
-  margin: 0;
-  color: #042746;
-  font-size: 16px;
-  line-height: 1.8;
-  text-align: center;
-}
-
-
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 1024px) {
-  .ideology-hero-content {
-    padding: 70px 30px;
+  .ideology-main {
+    padding: 55px 0;
   }
-
 
   .ideology-card {
     padding: 50px 5%;
   }
+
+  .ideology-section {
+    max-width: 100%;
+  }
+
+  .ideology-text p {
+    font-size: 16px;
+
+    line-height: 1.9;
+  }
+
 }
 
 
-@media (max-width: 768px) {
-  .ideology-hero-content {
-    padding: 60px 24px;
-  }
+/* =====================================================
+   MOBILE
+===================================================== */
 
+@media (max-width: 700px) {
 
   .ideology-main {
-    padding: 30px 0;
+    padding: 40px 0;
   }
-
 
   .ideology-card {
-    padding: 40px 24px;
-    border-left: none;
-    border-right: none;
+    width: 100%;
+
+    padding: 35px 22px;
+
+    border-radius: 0;
   }
 
-
-  .ideology-section-heading {
-    padding-left: 15px;
+  .section-heading {
+    margin-bottom: 22px;
   }
 
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .ideology-text p {
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    text-align: left;
+  }
 
   .ideology-divider {
     margin: 45px 0;
   }
 
-
-  .ideology-text {
-    font-size: 15px;
-    line-height: 1.9;
-  }
-
-
-  .ideology-note {
-    padding: 24px 20px;
-    margin-top: 45px;
-  }
 }
 
 
-@media (max-width: 480px) {
-  .ideology-hero-content {
-    padding: 50px 20px;
-  }
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
 
+@media (max-width: 430px) {
+
+  .ideology-main {
+    padding: 30px 0;
+  }
 
   .ideology-card {
-    padding: 35px 18px;
+    padding: 30px 18px;
   }
 
-
-  .ideology-section-heading h2 {
-    font-size: 28px;
+  .section-heading h2 {
+    font-size: 25px;
   }
 
-
-  .ideology-text {
+  .ideology-text p {
     font-size: 15px;
+
+    line-height: 1.8;
   }
+
 }

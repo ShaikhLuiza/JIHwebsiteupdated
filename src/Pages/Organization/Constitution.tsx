@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import "./Constitution.css";
+import PageHero from "../../components/PageHero/PageHero";
+import constitutionBg from "../../assets/hero/constitution.jpg";
 
 interface ConstitutionPart {
   id: string;
@@ -1656,31 +1658,16 @@ const Constitution: React.FC = () => {
 
   return (
     <div className="constitution-page">
+{/* =========================
+    HERO
+========================== */}
 
-      {/* =========================
-          HERO
-      ========================== */}
-
-      <section className="constitution-hero">
-        <div className="constitution-hero-overlay"></div>
-
-        <div className="constitution-hero-content">
-          <p className="constitution-hero-label">
-            Official Constitution
-          </p>
-
-          <h1>
-            The Constitution of
-            <br />
-            Jamaat-e-Islami Hind
-          </h1>
-
-          <p>
-            Explore the Constitution of Jamaat-e-Islami Hind through its
-            five parts.
-          </p>
-        </div>
-      </section>
+<PageHero
+ 
+  title="Constitution"
+  breadcrumb="Home / Constitution"
+   heroImage={constitutionBg}
+/>
 
       {/* =========================
           MAIN CONTENT

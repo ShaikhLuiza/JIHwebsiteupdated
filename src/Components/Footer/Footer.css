@@ -1,4 +1,3 @@
-
 /* =========================================================
    FOOTER
 ========================================================= */
@@ -32,115 +31,215 @@
 }
 
 
+/* =========================================================
+   CONTAINER
+========================================================= */
+
 .footer-container {
   width: 100%;
   max-width: 1280px;
+
   margin: 0 auto;
+
   padding-left: 32px;
   padding-right: 32px;
 }
 
 
 /* =========================================================
-   FOOTER GRID
+   FOUR FOOTER SECTIONS
 ========================================================= */
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1.2fr;
-  gap: 70px;
+
+  grid-template-columns:
+    1.35fr
+    0.8fr
+    1fr
+    1.15fr;
+
+  gap: 55px;
+
   padding-top: 70px;
-  padding-bottom: 55px;
+  padding-bottom: 60px;
 }
 
 
 /* =========================================================
-   BRAND
+   SECTION 1 - BRAND
 ========================================================= */
 
 .footer-brand {
-  max-width: 430px;
+  max-width: 360px;
 }
 
+
+/* =========================================================
+   LOGO IMAGE
+========================================================= */
 
 .footer-logo-wrapper {
   display: flex;
   align-items: center;
-  gap: 15px;
 }
 
 
-.footer-logo {
-  width: 54px;
-  height: 54px;
+.footer-logo-image {
+  display: block;
+
+  width: 210px;
+  height: auto;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   ADDRESS
+========================================================= */
+
+.footer-address {
+  margin: 25px 0 0;
+
+  color: #aebdca;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   SOCIAL MEDIA ICONS
+========================================================= */
+
+.footer-social-icons {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  margin-top: 25px;
+}
+
+
+.footer-social-icon {
+  width: 42px;
+  height: 42px;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
   border-radius: 50%;
 
-  background:
-    linear-gradient(
-      135deg,
-      #0b568b,
-      #063561
-    );
+  background: #ffffff;
 
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  text-decoration: none;
 
-  color: #ffffff;
-
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  font-size: 18px;
 
   box-shadow:
-    0 8px 25px rgba(0, 0, 0, 0.25);
+    0 6px 18px rgba(0, 0, 0, 0.2);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
 }
 
 
-.footer-brand-text h2 {
-  margin: 0;
+.footer-social-icon svg {
+  display: block;
 
+  width: 19px;
+  height: 19px;
+}
+
+
+.footer-social-icon:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================================
+   FACEBOOK
+========================================================= */
+
+.footer-social-icon.facebook {
+  color: #1877f2;
+}
+
+
+.footer-social-icon.facebook:hover {
+  background: #1877f2;
   color: #ffffff;
-
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.4;
 }
 
 
-.footer-brand-text p {
-  margin: 3px 0 0;
+/* =========================================================
+   INSTAGRAM
+========================================================= */
 
-  color: #4fa1d4;
-
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
+.footer-social-icon.instagram {
+  color: #e4405f;
 }
 
 
-.footer-address {
-  margin-top: 24px;
-  margin-bottom: 0;
-
-  color: #aebdca;
-
-  font-size: 14px;
-  line-height: 1.8;
+.footer-social-icon.instagram:hover {
+  background: #e4405f;
+  color: #ffffff;
 }
 
 
-.footer-description {
-  margin-top: 18px;
-  margin-bottom: 0;
+/* =========================================================
+   YOUTUBE
+========================================================= */
 
-  color: #8194a5;
+.footer-social-icon.youtube {
+  color: #ff0000;
+}
 
-  font-size: 13px;
-  line-height: 1.8;
+
+.footer-social-icon.youtube:hover {
+  background: #ff0000;
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+.footer-social-icon.whatsapp {
+  color: #25d366;
+}
+
+
+.footer-social-icon.whatsapp:hover {
+  background: #25d366;
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   X / TWITTER
+========================================================= */
+
+.footer-social-icon.twitter {
+  color: #111111;
+}
+
+
+.footer-social-icon.twitter:hover {
+  background: #111111;
+  color: #ffffff;
 }
 
 
@@ -153,8 +252,10 @@
 
   color: #ffffff;
 
-  font-size: 17px;
+  font-size: 18px;
+
   font-weight: 700;
+
   letter-spacing: 0.2px;
 }
 
@@ -192,7 +293,9 @@
 
 .footer-column li a {
   display: inline-flex;
+
   align-items: center;
+
   gap: 9px;
 
   color: #aebdca;
@@ -200,6 +303,7 @@
   text-decoration: none;
 
   font-size: 14px;
+
   line-height: 1.5;
 
   transition:
@@ -210,6 +314,7 @@
 
 .footer-column li a:hover {
   color: #ffffff;
+
   transform: translateX(4px);
 }
 
@@ -227,123 +332,189 @@
 
 .footer-column li a:hover .footer-link-arrow {
   color: #66b7e7;
+
   transform: translateX(2px);
 }
 
 
 /* =========================================================
-   SOCIAL SECTION
+   X CARD
 ========================================================= */
 
-.footer-social-section {
-  padding: 27px 0;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
+.footer-twitter-card-wrapper {
+  width: 100%;
 }
 
 
-.footer-social-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.footer-twitter-card {
+  position: relative;
 
-  gap: 30px;
-}
+  display: block;
 
+  width: 100%;
 
-.footer-social-content h3 {
-  margin: 0;
+  min-height: 230px;
 
-  color: #ffffff;
+  overflow: hidden;
 
-  font-size: 16px;
-  font-weight: 700;
-}
-
-
-.footer-social-content p {
-  margin: 7px 0 0;
-
-  color: #8296a8;
-
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-
-/* =========================================================
-   SOCIAL BUTTON
-========================================================= */
-
-.footer-social-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-
-  min-width: 150px;
-
-  padding: 12px 18px;
-
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
+  border-radius: 14px;
 
   background: #0b3859;
 
-  color: #ffffff;
-
   text-decoration: none;
 
-  font-size: 13px;
-  font-weight: 600;
-
   box-shadow:
-    0 7px 20px rgba(0, 0, 0, 0.2);
+    0 12px 30px rgba(0, 0, 0, 0.25);
 
   transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
     transform 0.3s ease,
     box-shadow 0.3s ease;
 }
 
 
-.footer-social-button:hover {
-  background: #0d527f;
-
-  border-color: rgba(102, 183, 231, 0.45);
-
-  transform: translateY(-2px);
+.footer-twitter-card:hover {
+  transform: translateY(-5px);
 
   box-shadow:
-    0 10px 25px rgba(0, 0, 0, 0.3);
-
-  color: #ffffff;
+    0 18px 38px rgba(0, 0, 0, 0.35);
 }
 
 
-.footer-x-icon {
+/* =========================================================
+   X CARD IMAGE
+========================================================= */
+
+.footer-twitter-image {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.5s ease;
+}
+
+
+.footer-twitter-card:hover .footer-twitter-image {
+  transform: scale(1.05);
+}
+
+
+/* =========================================================
+   X CARD OVERLAY
+========================================================= */
+
+.footer-twitter-card::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.05) 0%,
+      rgba(0, 0, 0, 0.72) 100%
+    );
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   X CARD CONTENT
+========================================================= */
+
+.footer-twitter-overlay {
+  position: absolute;
+
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+
+  z-index: 2;
+
   display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.footer-twitter-icon {
+  width: 44px;
+  height: 44px;
+
+  flex: 0 0 44px;
+
+  display: flex;
+
   align-items: center;
   justify-content: center;
 
-  font-size: 17px;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #111111;
+
+  font-size: 20px;
+}
+
+
+.footer-twitter-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+.footer-twitter-text {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+
+.footer-twitter-text strong {
+  color: #ffffff;
+
+  font-size: 15px;
+
   font-weight: 700;
 }
 
 
-.footer-arrow {
-  margin-left: 3px;
+.footer-twitter-text span {
+  color: rgba(255, 255, 255, 0.78);
 
-  font-size: 16px;
-
-  transition: transform 0.3s ease;
+  font-size: 12px;
 }
 
 
-.footer-social-button:hover .footer-arrow {
-  transform: translateX(4px);
+.footer-twitter-arrow {
+  margin-left: auto;
+
+  color: #ffffff;
+
+  font-size: 22px;
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+.footer-twitter-card:hover .footer-twitter-arrow {
+  transform: translateX(5px);
 }
 
 
@@ -360,7 +531,9 @@
 
 .footer-bottom-inner {
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 
   gap: 20px;
@@ -376,12 +549,14 @@
   color: #718595;
 
   font-size: 12px;
+
   line-height: 1.6;
 }
 
 
 .footer-legal-links {
   display: flex;
+
   align-items: center;
 
   gap: 13px;
@@ -412,7 +587,32 @@
 
 
 /* =========================================================
-   TABLET
+   TABLET - 1050px
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .footer-grid {
+    grid-template-columns:
+      1.2fr
+      1fr
+      1fr;
+
+    gap: 45px;
+  }
+
+
+  .footer-twitter-card-wrapper {
+    grid-column: 1 / -1;
+
+    max-width: 400px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET - 900px
 ========================================================= */
 
 @media (max-width: 900px) {
@@ -420,14 +620,19 @@
   .footer-grid {
     grid-template-columns: 1fr 1fr;
 
-    gap: 50px;
+    gap: 45px;
   }
 
 
   .footer-brand {
-    grid-column: 1 / -1;
+    max-width: 100%;
+  }
 
-    max-width: 650px;
+
+  .footer-twitter-card-wrapper {
+    grid-column: auto;
+
+    max-width: 100%;
   }
 
 }
@@ -448,26 +653,27 @@
   .footer-grid {
     grid-template-columns: 1fr;
 
-    gap: 38px;
+    gap: 40px;
 
     padding-top: 50px;
-    padding-bottom: 40px;
+    padding-bottom: 45px;
   }
 
 
-  .footer-brand {
+  .footer-twitter-card-wrapper {
     grid-column: auto;
-  }
 
-
-  .footer-social-content {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-
-  .footer-social-button {
     width: 100%;
+  }
+
+
+  .footer-twitter-card {
+    min-height: 220px;
+  }
+
+
+  .footer-social-icons {
+    flex-wrap: wrap;
   }
 
 
@@ -494,21 +700,27 @@
 
 @media (max-width: 400px) {
 
-  .footer-logo {
-    width: 48px;
-    height: 48px;
-
-    font-size: 14px;
-  }
-
-
-  .footer-brand-text h2 {
-    font-size: 16px;
+  .footer-logo-image {
+    width: 180px;
   }
 
 
   .footer-address {
     font-size: 13px;
+  }
+
+
+  .footer-social-icon {
+    width: 39px;
+    height: 39px;
+
+    font-size: 17px;
+  }
+
+
+  .footer-social-icon svg {
+    width: 17px;
+    height: 17px;
   }
 
 

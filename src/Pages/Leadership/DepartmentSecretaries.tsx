@@ -1,6 +1,10 @@
 import React from "react";
 import "./DepartmentSecretaries.css";
 
+import PageHero from "../../components/PageHero/PageHero";
+import heroImage from "../../assets/home/hero.png";
+import dept from "../../assets/hero/deptsec.jpg"
+
 interface DepartmentSecretary {
   name: string;
   designation: string;
@@ -21,7 +25,7 @@ const departmentSecretaries: DepartmentSecretary[] = [
   {
     name: "Abdul Wajed Quadri",
     designation: "Secretary",
-    department: "Parichay Program O Pravachan Program ,Youtube Channels",
+    department: "Parichay Program O Pravachan Program, Youtube Channels",
   },
   {
     name: "Mohammed Javed Shaikh",
@@ -227,6 +231,10 @@ const departmentSecretaries: DepartmentSecretary[] = [
   },
 ];
 
+/* =====================================================
+   PERSON AVATAR
+===================================================== */
+
 const PersonAvatar: React.FC = () => {
   return (
     <div className="person-avatar">
@@ -237,12 +245,7 @@ const PersonAvatar: React.FC = () => {
         aria-hidden="true"
       >
         {/* Head */}
-        <circle
-          cx="100"
-          cy="65"
-          r="32"
-          fill="#ffffff"
-        />
+        <circle cx="100" cy="65" r="32" fill="#ffffff" />
 
         {/* Body */}
         <path
@@ -258,47 +261,30 @@ const DepartmentSecretaries: React.FC = () => {
   return (
     <div className="department-page">
 
-      {/* =========================================
-          HERO
-      ========================================= */}
+      {/* =================================================
+          PAGE HERO
+      ================================================= */}
 
-      <section className="department-hero">
-        <div className="department-hero-overlay" />
+      <PageHero
+        
+        title="Departments Secretaries"
+        breadcrumb="Home / Departments Secretaries"
+        alt="Jamaat-e-Islami Hind Maharashtra Leadership"
+        heroImage={dept}
+      />
 
-        <div className="department-hero-content">
-
-          <p className="hero-label">
-            Leadership
-          </p>
-
-          <h1>
-            Departments Secretaries
-          </h1>
-
-          <p className="hero-description">
-            Meet the secretaries, convenors, coordinators and incharges
-            responsible for various departments of Jamaat-e-Islami Hind,
-            Maharashtra.
-          </p>
-
-        </div>
-      </section>
-
-
-      {/* =========================================
+      {/* =================================================
           MAIN CONTENT
-      ========================================= */}
+      ================================================= */}
 
       <main className="department-main">
-
         <section className="department-content">
-
-          {/* =========================================
-              HEADING
-          ========================================= */}
+    
+          {/* =================================================
+              SECTION HEADING
+          ================================================= */}
 
           <div className="department-heading">
-
             <p className="department-subheading">
               Our Leadership
             </p>
@@ -308,37 +294,27 @@ const DepartmentSecretaries: React.FC = () => {
             </h2>
 
             <div className="heading-line" />
-
           </div>
 
-
-          {/* =========================================
+          {/* =================================================
               DEPARTMENT GRID
-          ========================================= */}
+          ================================================= */}
 
           <div className="department-grid">
 
             {departmentSecretaries.map((person, index) => (
-
               <article
                 className="department-card"
                 key={`${person.name}-${person.designation}-${index}`}
               >
 
-                {/* =========================================
-                    PERSON AVATAR
-                ========================================= */}
+                {/* PERSON AVATAR */}
 
                 <div className="department-image-wrapper">
-
                   <PersonAvatar />
-
                 </div>
 
-
-                {/* =========================================
-                    CARD CONTENT
-                ========================================= */}
+                {/* CARD CONTENT */}
 
                 <div className="department-card-content">
 
@@ -350,10 +326,7 @@ const DepartmentSecretaries: React.FC = () => {
                     {person.designation}
                   </p>
 
-
-                  {/* =========================================
-                      RESPONSIBILITY
-                  ========================================= */}
+                  {/* RESPONSIBILITY */}
 
                   {person.department && (
                     <div className="department-role">
@@ -372,13 +345,11 @@ const DepartmentSecretaries: React.FC = () => {
                 </div>
 
               </article>
-
             ))}
 
           </div>
 
         </section>
-
       </main>
 
     </div>

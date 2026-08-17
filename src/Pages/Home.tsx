@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
@@ -9,6 +10,7 @@ import "./Home.css";
 import banner1 from "../assets/hero/banner-1.jpeg";
 import banner2 from "../assets/hero/banner-2.jpeg";
 import banner3 from "../assets/hero/banner-3.jpeg";
+import faithEmpowersBg from "../assets/home/faith.jpg";
 
 // =====================================================
 // OTHER IMAGES
@@ -27,16 +29,16 @@ import leader3 from "../assets/Leadership/stateleaders/Abdul-Haseeb-Bhatkar.png"
 const slides = [
   {
     image: banner1,
-    title: "Empowering Communities",
+    title: "Empowering Communities Through ",
     highlight: {
-      first: "Through",
-      middle: "Faith  and",
+      first: "Faith",
+      middle: "and",
       last: "Service",
     },
   },
   {
     image: banner2,
-    title: "Serving Humanity With",
+    title: "Serving Humanity With ",
     highlight: {
       first: "Compassion",
       middle: "and",
@@ -45,11 +47,9 @@ const slides = [
   },
   {
     image: banner3,
-    title: "Shaping Future Leaders",
+    title: "Shaping Future Leaders With ",
     highlight: {
-      first: "With",
-      middle: "Strong",
-      last: "Values",
+      first: "Strong Values",
     },
   },
 ];
@@ -117,31 +117,26 @@ const pressReleases = [
     date: "August 21, 2024",
     title:
       "JIH, Maharashtra condemns molestation of toddlers in Badlapur",
-    description: "Mumbai: The President…",
   },
   {
     date: "August 17, 2024",
     title:
       "Maulana Ilyas Khan Falahi of Jamaat-e-Islami Hind demands the arrest of Ramgiri Maharaj for his derogatory remarks against Prophet Muhammad ﷺ",
-    description: "Mumbai: The President…",
   },
   {
     date: "August 10, 2024",
     title:
       "Supreme Court’s decision on hijab is a victory for religious freedom and equality: Sajida Parveen",
-    description: "Mumbai: Sajida Parveen,…",
   },
   {
     date: "August 05, 2024",
     title:
       "Jamaat-e-Islami Hind Maharashtra expresses concern over growing social tensions",
-    description: "Mumbai: The organisation stated…",
   },
   {
     date: "July 30, 2024",
     title:
       "JIH Maharashtra calls for peace, justice and responsible public discourse",
-    description: "Mumbai: The President…",
   },
 ];
 
@@ -251,7 +246,6 @@ const InstagramIcon = () => (
       stroke="currentColor"
       strokeWidth="2"
     />
-
     <circle
       cx="12"
       cy="12"
@@ -260,7 +254,6 @@ const InstagramIcon = () => (
       stroke="currentColor"
       strokeWidth="2"
     />
-
     <circle
       cx="17.3"
       cy="6.7"
@@ -282,7 +275,6 @@ const YoutubeIcon = () => (
       stroke="currentColor"
       strokeWidth="1.7"
     />
-
     <path
       d="m10 9 5 3-5 3z"
       fill="currentColor"
@@ -302,7 +294,6 @@ const WhatsAppIcon = () => (
       stroke="currentColor"
       strokeWidth="1.7"
     />
-
     <path
       d="M8.1 7.4c.2-.4.4-.5.8-.5h.7c.2 0 .4.1.5.4l.9 2c.1.3.1.5-.1.7l-.7.8c.8 1.5 1.9 2.5 3.4 3.3l.8-.7c.2-.2.4-.2.7-.1l2 .9c.3.1.4.3.4.6v.6c0 .4-.1.6-.5.8-.5.3-1.1.5-1.7.5-1.2 0-2.9-.7-4.5-2.1-1.7-1.4-3.3-3.2-4-4.7-.4-.8-.6-1.5-.6-2.1 0-.6.2-1.1.5-1.4z"
       fill="currentColor"
@@ -358,9 +349,7 @@ const Home: React.FC = () => {
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setCurrentSlide(
-        (prev) => (prev + 1) % slides.length
-      );
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
 
     return () => window.clearInterval(interval);
@@ -373,9 +362,7 @@ const Home: React.FC = () => {
   };
 
   const nextSlide = () => {
-    setCurrentSlide(
-      (prev) => (prev + 1) % slides.length
-    );
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
   };
 
   const activeSlide = slides[currentSlide];
@@ -405,39 +392,49 @@ const Home: React.FC = () => {
           aria-hidden="true"
         />
 
+        <div
+          className="hero-mobile-gradient"
+          aria-hidden="true"
+        />
+
         <div className="hero-content-container">
 
           <div
             key={currentSlide}
             className="hero-content animate-hero-content"
           >
-
             <h1>
               {activeSlide.title}
 
               <span className="hero-highlight-line">
 
-                <span className="pink-highlight">
-                  {activeSlide.highlight.first}
-                </span>
+                {activeSlide.highlight.first && (
+                  <span className="pink-highlight">
+                    {activeSlide.highlight.first}
+                  </span>
+                )}
 
-                {" "}
+                {activeSlide.highlight.middle && (
+                  <>
+                    {" "}
+                    <span className="white-highlight">
+                      {activeSlide.highlight.middle}
+                    </span>
+                  </>
+                )}
 
-                <span className="white-highlight">
-                  {activeSlide.highlight.middle}
-                </span>
-
-                {" "}
-
-                <span className="pink-highlight">
-                  {activeSlide.highlight.last}
-                </span>
+                {activeSlide.highlight.last && (
+                  <>
+                    {" "}
+                    <span className="pink-highlight">
+                      {activeSlide.highlight.last}
+                    </span>
+                  </>
+                )}
 
               </span>
             </h1>
-
           </div>
-
         </div>
 
         <button
@@ -475,9 +472,7 @@ const Home: React.FC = () => {
           ))}
 
         </div>
-
       </section>
-
 
       {/* =================================================
           PHILOSOPHY / LEGACY / QUOTE
@@ -509,9 +504,8 @@ const Home: React.FC = () => {
             </span>
           </Link>
 
-
           <Link
-            to="/organization/history"
+            to="/organization/legacy"
             className="info-card"
           >
             <span className="card-label">
@@ -532,7 +526,6 @@ const Home: React.FC = () => {
             </span>
           </Link>
 
-
           <div className="quote-card">
 
             <div className="quote-mark">
@@ -545,11 +538,8 @@ const Home: React.FC = () => {
             </p>
 
           </div>
-
         </div>
-
       </section>
-
 
       {/* =================================================
           FAITH BASED PEACE INITIATIVE
@@ -573,7 +563,6 @@ const Home: React.FC = () => {
 
           </div>
 
-
           <div className="faith-content">
 
             <div className="faith-heading">
@@ -591,9 +580,7 @@ const Home: React.FC = () => {
                 </h2>
 
               </div>
-
             </div>
-
 
             <p className="faith-description">
               We attach great importance to God consciousness
@@ -605,7 +592,6 @@ const Home: React.FC = () => {
               commitment, love and care for humanity.
             </p>
 
-
             <div className="faith-stats">
 
               <div className="faith-stat">
@@ -615,22 +601,13 @@ const Home: React.FC = () => {
                 </div>
 
                 <div>
-
-                  <h3>
-                    35+
-                  </h3>
-
-                  <p>
-                    Departments
-                  </p>
-
+                  <h3>35+</h3>
+                  <p>Departments</p>
                 </div>
 
               </div>
 
-
               <div className="faith-stat-divider" />
-
 
               <div className="faith-stat">
 
@@ -639,53 +616,35 @@ const Home: React.FC = () => {
                 </div>
 
                 <div>
-
-                  <h3>
-                    270+
-                  </h3>
-
-                  <p>
-                    Units
-                  </p>
-
+                  <h3>270+</h3>
+                  <p>Units</p>
                 </div>
 
               </div>
 
             </div>
 
-
             <div className="faith-points">
 
               <div className="faith-point">
-
-                <span>
-                  ✧
-                </span>
+                <span>✧</span>
 
                 <p>
                   Building a society rooted in God-consciousness
                   for peace and justice
                 </p>
-
               </div>
 
-
               <div className="faith-point">
-
-                <span>
-                  ✧
-                </span>
+                <span>✧</span>
 
                 <p>
                   Striving for a peaceful and prosperous world
                   for all
                 </p>
-
               </div>
 
             </div>
-
 
             <Link
               to="/organization/legacy"
@@ -696,11 +655,8 @@ const Home: React.FC = () => {
             </Link>
 
           </div>
-
         </div>
-
       </section>
-
 
       {/* =================================================
           STATE LEADERS
@@ -713,7 +669,6 @@ const Home: React.FC = () => {
           <div className="section-header">
 
             <div>
-
               <p className="section-label">
                 Leadership
               </p>
@@ -721,7 +676,6 @@ const Home: React.FC = () => {
               <h2>
                 Meet Our State Leaders
               </h2>
-
             </div>
 
             <Link
@@ -732,7 +686,6 @@ const Home: React.FC = () => {
             </Link>
 
           </div>
-
 
           <div className="leaders-grid">
 
@@ -766,21 +719,22 @@ const Home: React.FC = () => {
                 </div>
 
               </div>
-
             ))}
 
           </div>
-
         </div>
-
       </section>
-
 
       {/* =================================================
           FAITH EMPOWERS
       ================================================= */}
 
-      <section className="faith-empowers">
+      <section
+        className="faith-empowers"
+        style={{
+          backgroundImage: `url(${faithEmpowersBg})`,
+        }}
+      >
 
         <div className="section-container">
 
@@ -809,11 +763,8 @@ const Home: React.FC = () => {
             </Link>
 
           </div>
-
         </div>
-
       </section>
-
 
       {/* =================================================
           STAY INFORMED
@@ -834,7 +785,6 @@ const Home: React.FC = () => {
             </h2>
 
           </div>
-
 
           <div className="media-grid">
 
@@ -861,15 +811,11 @@ const Home: React.FC = () => {
                 </span>
 
               </Link>
-
             ))}
 
           </div>
-
         </div>
-
       </section>
-
 
       {/* =================================================
           SOCIAL MEDIA
@@ -877,30 +823,25 @@ const Home: React.FC = () => {
 
       <section className="social-section">
 
-        {/* Pink overlay image */}
         <div
-          className="social-pink-overlay"
+          className="social-overlay"
           aria-hidden="true"
         />
 
-        {/* Existing blue/dark overlay */}
-        <div className="social-overlay" />
-
         <div className="social-content">
-
-          <p>
-            CONNECT WITH US
-          </p>
 
           <h2>
             Stay Connected Through Our
+            <br />
             Social Media Channels
           </h2>
 
           <div className="social-icons">
 
             <a
-              href="#"
+              href="https://www.facebook.com/JIHMaharashtra"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Facebook"
               title="Facebook"
               className="social-icon facebook"
@@ -909,7 +850,9 @@ const Home: React.FC = () => {
             </a>
 
             <a
-              href="#"
+              href="https://x.com/JIHMaharashtra"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Twitter / X"
               title="Twitter / X"
               className="social-icon twitter"
@@ -918,7 +861,9 @@ const Home: React.FC = () => {
             </a>
 
             <a
-              href="#"
+              href="https://www.instagram.com/jihmaharashtra"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Instagram"
               title="Instagram"
               className="social-icon instagram"
@@ -927,7 +872,9 @@ const Home: React.FC = () => {
             </a>
 
             <a
-              href="#"
+              href="https://www.whatsapp.com/channel/0029VaLGuNGBKfi9RiRuYF32"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="WhatsApp"
               title="WhatsApp"
               className="social-icon whatsapp"
@@ -936,7 +883,9 @@ const Home: React.FC = () => {
             </a>
 
             <a
-              href="#"
+              href="https://www.youtube.com/JIHMaharashtra"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="YouTube"
               title="YouTube"
               className="social-icon youtube"
@@ -945,11 +894,8 @@ const Home: React.FC = () => {
             </a>
 
           </div>
-
         </div>
-
       </section>
-
 
       {/* =================================================
           RECENT PRESS RELEASES
@@ -959,7 +905,7 @@ const Home: React.FC = () => {
 
         <div className="section-container">
 
-          <div className="section-header">
+          <div className="section-header press-section-header">
 
             <div>
 
@@ -968,8 +914,13 @@ const Home: React.FC = () => {
               </p>
 
               <h2>
-                Recent Press Release
+                Recent Press Releases
               </h2>
+
+              <p className="section-subtitle">
+                Official statements and important updates
+                from JIH Maharashtra.
+              </p>
 
             </div>
 
@@ -982,49 +933,62 @@ const Home: React.FC = () => {
 
           </div>
 
+          <div className="press-list">
 
-          <div className="press-grid">
+            {pressReleases.slice(0, 3).map((item, index) => (
 
-            {pressReleases.map((item) => (
-
-              <article
-                className="press-card"
+              <Link
+                to="/media/press-releases"
+                className="press-item"
                 key={item.title}
               >
 
-                <span className="press-category">
-                  Press Release
+                <div className="press-number">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+
+                <div className="press-date-block">
+
+                  <span className="press-month">
+                    {item.date.split(" ")[0]}
+                  </span>
+
+                  <span className="press-day">
+                    {item.date.split(" ")[1].replace(",", "")}
+                  </span>
+
+                  <span className="press-year">
+                    {item.date.split(" ")[2]}
+                  </span>
+
+                </div>
+
+                <div className="press-main">
+
+                  <span className="press-category">
+                    Press Release
+                  </span>
+
+                  <h3>
+                    {item.title}
+                  </h3>
+
+                </div>
+
+                <span
+                  className="press-arrow"
+                  aria-hidden="true"
+                >
+                  →
                 </span>
 
-                <p className="press-date">
-                  On {item.date}
-                </p>
-
-                <h3>
-                  {item.title}
-                </h3>
-
-                <p className="press-description">
-                  {item.description}
-                </p>
-
-                <Link
-                  to="/media/press-releases"
-                  className="read-more"
-                >
-                  Read More →
-                </Link>
-
-              </article>
-
+              </Link>
             ))}
 
           </div>
 
         </div>
-
       </section>
-
 
       {/* =================================================
           ZONAL ACTIVITIES
@@ -1043,7 +1007,7 @@ const Home: React.FC = () => {
               </p>
 
               <h2>
-                from Newsroom
+                From Newsroom
               </h2>
 
               <p className="newsroom-description">
@@ -1061,10 +1025,9 @@ const Home: React.FC = () => {
 
           </div>
 
-
           <div className="zonal-grid">
 
-            {zonalActivities.map((item) => (
+            {zonalActivities.slice(0, 2).map((item) => (
 
               <article
                 className="zonal-card"
@@ -1091,13 +1054,10 @@ const Home: React.FC = () => {
                 </Link>
 
               </article>
-
             ))}
 
           </div>
-
         </div>
-
       </section>
 
     </div>

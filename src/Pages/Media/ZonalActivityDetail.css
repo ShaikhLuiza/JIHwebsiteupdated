@@ -1,0 +1,298 @@
+/* =====================================================
+   ZONAL ACTIVITY DETAIL PAGE
+===================================================== */
+
+.zonal-detail-page {
+  width: 100%;
+
+  background: #ffffff;
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.zonal-detail-content {
+  width: 100%;
+
+  padding: 70px 20px 90px;
+
+  background: #ffffff;
+}
+
+
+.zonal-detail-container {
+  width: min(900px, 100%);
+
+  margin: 0 auto;
+}
+
+
+/* =====================================================
+   BACK LINK
+===================================================== */
+
+.back-to-zonal {
+  display: inline-flex;
+
+  align-items: center;
+
+  margin-bottom: 35px;
+
+  color: #063561;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+
+.back-to-zonal:hover {
+  color: #f44170;
+}
+
+
+/* =====================================================
+   ARTICLE
+===================================================== */
+
+.zonal-detail-article {
+  padding: 50px;
+
+  border: 1px solid #e0e9f1;
+
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  box-shadow: 0 15px 45px rgba(6, 53, 97, 0.08);
+}
+
+
+/* =====================================================
+   META
+===================================================== */
+
+.zonal-detail-meta {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 22px;
+
+  color: #68778a;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+.zonal-detail-meta span:first-child {
+  color: #f44170;
+
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.zonal-detail-article h1 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: clamp(30px, 4vw, 48px);
+
+  line-height: 1.3;
+
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.zonal-detail-divider {
+  width: 70px;
+
+  height: 4px;
+
+  margin: 30px 0;
+
+  border-radius: 10px;
+
+  background: #f44170;
+}
+
+
+/* =====================================================
+   ARTICLE BODY
+===================================================== */
+
+.zonal-detail-body {
+  color: #4d5d6d;
+
+  font-size: 17px;
+
+  line-height: 1.9;
+}
+
+
+.zonal-detail-body p {
+  margin: 0 0 22px;
+}
+
+
+.zonal-detail-body p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =====================================================
+   NOT FOUND
+===================================================== */
+
+.not-found {
+  text-align: center;
+
+  padding-top: 40px;
+}
+
+
+.not-found h2 {
+  margin: 0 0 15px;
+
+  color: #063561;
+
+  font-size: 36px;
+}
+
+
+.not-found p {
+  margin-bottom: 25px;
+
+  color: #68778a;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+  .zonal-detail-content {
+    padding: 50px 16px 65px;
+  }
+
+  .zonal-detail-article {
+    padding: 30px 22px;
+  }
+
+  .zonal-detail-article h1 {
+    font-size: 29px;
+  }
+
+  .zonal-detail-body {
+    font-size: 16px;
+
+    line-height: 1.8;
+  }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 430px) {
+
+  .zonal-detail-article {
+    padding: 25px 18px;
+  }
+
+  .zonal-detail-article h1 {
+    font-size: 25px;
+  }
+
+  .zonal-detail-meta {
+    font-size: 13px;
+  }
+
+}
+/* =====================================================
+   DETAIL IMAGE
+===================================================== */
+
+.zonal-detail-image {
+  width: 100%;
+
+  height: 420px;
+
+  overflow: hidden;
+
+  border-radius: 14px;
+
+  margin-bottom: 45px;
+
+  background: #eef4f8;
+}
+
+
+.zonal-detail-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* =====================================================
+   ARTICLE CONTENT
+===================================================== */
+
+.zonal-detail-article-content {
+  width: 100%;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+  .zonal-detail-image {
+    height: 280px;
+
+    margin-bottom: 30px;
+  }
+
+}
+
+
+@media (max-width: 430px) {
+
+  .zonal-detail-image {
+    height: 220px;
+  }
+
+}

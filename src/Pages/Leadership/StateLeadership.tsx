@@ -1,7 +1,15 @@
 import React from "react";
 import "./StateLeadership.css";
+import state from "../../assets/hero/state.jpg";
 
-// Navigate up two directory levels to reach src/assets
+import PageHero from "../../components/PageHero/PageHero";
+
+import heroImage from "../../assets/home/hero.png";
+
+// =====================================================
+// LEADER IMAGES
+// =====================================================
+
 import leader1Img from "../../assets/Leadership/stateleaders/Maulana-Mohammed-Ilyas-Khan-Falahi-1.png";
 import leader2Img from "../../assets/Leadership/stateleaders/Syed-Zameeruddin.png";
 import leader3Img from "../../assets/Leadership/stateleaders/Abdul-Haseeb-Bhatkar.png";
@@ -9,11 +17,19 @@ import leader4Img from "../../assets/Leadership/stateleaders/mohd-Zafar.png";
 import leader5Img from "../../assets/Leadership/stateleaders/Mohammed-Zubair-Ahmed-Khan.png";
 import leader6Img from "../../assets/Leadership/stateleaders/Laeeq-Ahmed-1.png";
 
+// =====================================================
+// LEADER INTERFACE
+// =====================================================
+
 interface Leader {
   name: string;
   designation: string;
   image?: string;
 }
+
+// =====================================================
+// LEADERS DATA
+// =====================================================
 
 const leaders: Leader[] = [
   {
@@ -48,65 +64,70 @@ const leaders: Leader[] = [
   },
 ];
 
+// =====================================================
+// STATE LEADERSHIP COMPONENT
+// =====================================================
+
 const StateLeadership: React.FC = () => {
   return (
     <div className="state-leadership-page">
 
-      {/* =========================
-          PAGE HEADER
-      ========================== */}
-      <section className="leadership-hero">
-        <div className="leadership-hero-overlay" />
+      {/* =====================================================
+          PAGE HERO
+          SAME HERO COMPONENT AS HISTORY PAGE
+      ===================================================== */}
 
-        <div className="leadership-hero-content">
-          <div>
-            <p className="hero-label">Leadership</p>
+      <PageHero
+        
+        title="State Leadership"
+        breadcrumb="Home / State Leadership"
+        heroImage={state}
+     
+      />
 
-            <h1>State Leadership</h1>
-
-            <p className="hero-description">
-              Meet the state leaders of Jamaat-e-Islami Hind, Maharashtra.
-            </p>
-          </div>
-        </div>
-      </section>
-
-
-      {/* =========================
+      {/* =====================================================
           MAIN CONTENT
-      ========================== */}
+      ===================================================== */}
+
       <main className="leadership-main">
 
         <section className="leadership-content">
 
-          {/* =========================
-              HEADING
-          ========================== */}
+          {/* =====================================================
+              SECTION HEADING
+          ===================================================== */}
+
           <div className="leadership-heading">
+
             <p className="leadership-subheading">
               Our Leadership
             </p>
 
-            <h2>Meet Our State Leaders</h2>
+            <h2>
+              Meet Our State Leaders
+            </h2>
 
             <div className="heading-line" />
+
           </div>
 
+          {/* =====================================================
+              LEADERS GRID
+          ===================================================== */}
 
-          {/* =========================
-              LEADER CARDS
-          ========================== */}
           <div className="leaders-grid">
 
             {leaders.map((leader, index) => (
+
               <article
                 className="leader-card"
                 key={`${leader.name}-${index}`}
               >
 
-                {/* =========================
-                    IMAGE AREA
-                ========================== */}
+                {/* =====================================================
+                    IMAGE
+                ===================================================== */}
+
                 <div className="leader-image-wrapper">
 
                   {leader.image ? (
@@ -123,10 +144,10 @@ const StateLeadership: React.FC = () => {
 
                 </div>
 
-
-                {/* =========================
+                {/* =====================================================
                     CARD CONTENT
-                ========================== */}
+                ===================================================== */}
+
                 <div className="leader-card-content">
 
                   <h3>
@@ -140,6 +161,7 @@ const StateLeadership: React.FC = () => {
                 </div>
 
               </article>
+
             ))}
 
           </div>

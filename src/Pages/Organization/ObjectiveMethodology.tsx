@@ -1,34 +1,28 @@
 import React from "react";
 import "./ObjectiveMethodology.css";
 
+import PageHero from "../../components/PageHero/PageHero";
+
+import heroImage from "../../assets/home/hero.png";
+
 const ObjectiveMethodology: React.FC = () => {
   return (
     <div className="objective-page">
 
       {/* =========================
-          PAGE HEADER
+          PAGE HERO
       ========================== */}
-      <section className="objective-hero">
-        <div className="objective-hero-overlay" />
 
-        <div className="objective-hero-content">
-          <div>
-            <p className="hero-label">Organization</p>
-
-            <h1>Objective and Methodology</h1>
-
-            <p className="hero-description">
-              Learn about the objective and methodology that guide the
-              activities and work of Jamaat-e-Islami Hind.
-            </p>
-          </div>
-        </div>
-      </section>
-
+      <PageHero
+        image={heroImage}
+        title="Objective and Methodology"
+        breadcrumb="Home / Objective and Methodology"
+      />
 
       {/* =========================
           MAIN CONTENT
       ========================== */}
+
       <main className="objective-main">
 
         <article className="objective-card">
@@ -36,17 +30,23 @@ const ObjectiveMethodology: React.FC = () => {
           {/* =========================
               OBJECTIVE
           ========================== */}
+
           <section className="objective-section">
 
             <div className="section-heading">
+
               <p className="section-subheading">
                 Our Purpose
               </p>
 
-              <h2>Objective</h2>
+              <h2>
+                Objective
+              </h2>
+
             </div>
 
             <div className="objective-text">
+
               <p>
                 ‘Iqaamat-e-Deen’ is our objective. The term Iqaamat-e-Deen’
                 literally means establishing and upholding the Islamic way
@@ -57,6 +57,7 @@ const ObjectiveMethodology: React.FC = () => {
                 motive of which is solely the achievement of divine pleasure
                 and success in the Hereafter.
               </p>
+
             </div>
 
           </section>
@@ -65,20 +66,26 @@ const ObjectiveMethodology: React.FC = () => {
           {/* =========================
               DIVIDER
           ========================== */}
+
           <div className="objective-divider" />
 
 
           {/* =========================
               METHODOLOGY
           ========================== */}
+
           <section className="objective-section">
 
             <div className="section-heading">
+
               <p className="section-subheading">
                 Our Approach
               </p>
 
-              <h2>Methodology</h2>
+              <h2>
+                Methodology
+              </h2>
+
             </div>
 
             <div className="objective-text">
@@ -109,8 +116,6 @@ const ObjectiveMethodology: React.FC = () => {
             </div>
 
           </section>
-
-
 
         </article>
 

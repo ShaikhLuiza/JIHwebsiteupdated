@@ -1,75 +1,92 @@
 import React from "react";
 import "./Contact.css";
 
+import PageHero from "../components/PageHero/PageHero";
+import heroImage from "../assets/home/hero.png";
+
+import {
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaArrowRight,
+  FaExternalLinkAlt,
+} from "react-icons/fa";
+
 const Contact: React.FC = () => {
   return (
     <div className="contact-page">
 
-      {/* =========================================
-          HERO
-      ========================================= */}
-      <section className="contact-hero">
-        <div className="contact-hero-overlay"></div>
+      {/* =================================================
+          PAGE HERO
+      ================================================= */}
 
-        <div className="contact-hero-content">
-          <p className="hero-label">Get In Touch</p>
-
-          <h1>Contact</h1>
-
-          <p className="hero-description">
-            We would be happy to hear from you. Reach out to us for your
-            inquiries, suggestions, or complaints.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={heroImage}
+        title="Contact"
+        breadcrumb="Home / Contact"
+        alt="Jamaat-e-Islami Hind Maharashtra"
+      />
 
 
-      {/* =========================================
-          BREADCRUMB
-      ========================================= */}
-      <div className="contact-breadcrumb">
-        <span>Home</span>
-        <span className="breadcrumb-arrow">›</span>
-        <strong>Contact</strong>
-      </div>
-
-
-      {/* =========================================
+      {/* =================================================
           MAIN CONTENT
-      ========================================= */}
+      ================================================= */}
+
       <main className="contact-main">
 
-        {/* =========================================
-            CONTACT INTRO
-        ========================================= */}
+        {/* =================================================
+            INTRO
+        ================================================= */}
+
         <section className="contact-intro">
-          <p className="contact-subheading">Reach Us</p>
 
-          <h2>Reach Us By Following</h2>
+          <span className="contact-subheading">
+            Reach Us
+          </span>
 
-          <div className="heading-line"></div>
+          <h2>
+            We'd Love to Hear From You
+          </h2>
+
+          <div className="heading-line" />
+
+          <p className="contact-intro-description">
+            Whether you have an inquiry, feedback, or need more
+            information, feel free to get in touch with us.
+          </p>
+
         </section>
 
 
-        {/* =========================================
+        {/* =================================================
             CONTACT + MAP
-        ========================================= */}
+        ================================================= */}
+
         <section className="contact-location-section">
 
-          {/* CONTACT INFORMATION */}
+          {/* =================================================
+              CONTACT INFORMATION
+          ================================================= */}
+
           <div className="contact-info">
 
-            {/* LOCATION CARD */}
+            {/* LOCATION */}
+
             <div className="contact-info-card">
 
               <div className="contact-icon">
-                <span>⌖</span>
+                <FaMapMarkerAlt />
               </div>
 
               <div className="contact-info-content">
+
                 <span className="contact-card-label">
-                  Location
+                  Visit Us
                 </span>
+
+                <h3>
+                  Our Office
+                </h3>
 
                 <p>
                   701 – 704, Darul Faiz, Near Arab Masjid,
@@ -78,22 +95,29 @@ const Contact: React.FC = () => {
                   <br />
                   Byculla West, Mumbai-400008
                 </p>
+
               </div>
 
             </div>
 
 
-            {/* QUICK CONTACT CARD */}
+            {/* PHONE */}
+
             <div className="contact-info-card">
 
               <div className="contact-icon">
-                <span>☎</span>
+                <FaPhoneAlt />
               </div>
 
               <div className="contact-info-content">
+
                 <span className="contact-card-label">
-                  Quick Contact
+                  Call Us
                 </span>
+
+                <h3>
+                  Quick Contact
+                </h3>
 
                 <a href="tel:+9102223082820">
                   +91-022-23082820 / 23052002
@@ -103,9 +127,33 @@ const Contact: React.FC = () => {
                   +91 93246 43826
                 </a>
 
+              </div>
+
+            </div>
+
+
+            {/* EMAIL */}
+
+            <div className="contact-info-card">
+
+              <div className="contact-icon">
+                <FaEnvelope />
+              </div>
+
+              <div className="contact-info-content">
+
+                <span className="contact-card-label">
+                  Email Us
+                </span>
+
+                <h3>
+                  Send an Email
+                </h3>
+
                 <a href="mailto:office@jihmaharashtra.org">
                   office@jihmaharashtra.org
                 </a>
+
               </div>
 
             </div>
@@ -113,29 +161,42 @@ const Contact: React.FC = () => {
           </div>
 
 
-          {/* =========================================
-              GOOGLE MAP
-          ========================================= */}
+          {/* =================================================
+              MAP
+          ================================================= */}
+
           <div className="contact-map-card">
 
             <div className="map-header">
-              <div>
+
+              <div className="map-header-content">
+
                 <span className="contact-card-label">
                   Find Us
                 </span>
 
-                <h3>Our Location</h3>
+                <h3>
+                  Our Location
+                </h3>
+
+                <p>
+                  Visit our office in Byculla West, Mumbai.
+                </p>
+
               </div>
 
               <a
-                href="https://www.google.com/maps/place/Darul+Faiz/@18.972658,72.827677,17z/data=!4m6!3m5!1s0x3be7cfa51a026ab3:0xa0e0810d61bbc5a8!8m2!3d18.972889!4d72.8280543!16s%2Fg%2F11lh4_nndm?hl=en&entry=ttu&g_ep=EgoyMDI2MDgxMC4wIKXMDSoASAFQAw%3D%3D"
+                href="https://www.google.com/maps/place/Darul+Faiz/@18.972658,72.827677,17z/data=!4m6!3m5!1s0x3be7cfa51a026ab3:0xa0e0810d61bbc5a8!8m2!3d18.972889!4d72.8280543!16s%2Fg%2F11lh4_nndm?hl=en&entry=ttu"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="map-button"
               >
-                Open in Google Maps
+                <span>Open in Maps</span>
+                <FaExternalLinkAlt />
               </a>
+
             </div>
+
 
             <div className="map-wrapper">
 
@@ -153,30 +214,48 @@ const Contact: React.FC = () => {
         </section>
 
 
-        {/* =========================================
+        {/* =================================================
             MESSAGE SECTION
-        ========================================= */}
+        ================================================= */}
+
         <section className="message-section">
 
           <div className="message-header">
-            <p className="contact-subheading">
-              Contact Us
-            </p>
 
-            <h2>Send Your Message</h2>
+            <span className="contact-subheading">
+              Contact Us
+            </span>
+
+            <h2>
+              Send Us a Message
+            </h2>
+
+            <div className="heading-line" />
 
             <p>
-              Fill out this form to send your inquiries or complaints.
+              Fill out the form below to send your inquiries,
+              feedback, or complaints. We will get back to you
+              as soon as possible.
             </p>
+
           </div>
 
 
-          {/* CONTACT FORM */}
-          <form className="contact-form">
+          {/* =================================================
+              CONTACT FORM
+          ================================================= */}
+
+          <form
+            className="contact-form"
+            onSubmit={(event) => event.preventDefault()}
+          >
+
+            {/* NAME + EMAIL */}
 
             <div className="form-row">
 
               <div className="form-group">
+
                 <label htmlFor="name">
                   Your Name
                 </label>
@@ -187,10 +266,12 @@ const Contact: React.FC = () => {
                   name="name"
                   placeholder="Enter your name"
                 />
+
               </div>
 
 
               <div className="form-group">
+
                 <label htmlFor="email">
                   Email Address
                 </label>
@@ -201,12 +282,16 @@ const Contact: React.FC = () => {
                   name="email"
                   placeholder="Enter your email address"
                 />
+
               </div>
 
             </div>
 
 
+            {/* SUBJECT */}
+
             <div className="form-group">
+
               <label htmlFor="subject">
                 Subject
               </label>
@@ -215,12 +300,16 @@ const Contact: React.FC = () => {
                 type="text"
                 id="subject"
                 name="subject"
-                placeholder="Enter subject"
+                placeholder="What is your message about?"
               />
+
             </div>
 
 
+            {/* MESSAGE */}
+
             <div className="form-group">
+
               <label htmlFor="message">
                 Your Message
               </label>
@@ -229,17 +318,27 @@ const Contact: React.FC = () => {
                 id="message"
                 name="message"
                 rows={7}
-                placeholder="Your Message..."
+                placeholder="Write your message here..."
               ></textarea>
+
             </div>
 
 
-            <button
-              type="submit"
-              className="send-message-button"
-            >
-              Send a Message
-            </button>
+            {/* SUBMIT */}
+
+            <div className="form-submit">
+
+              <button
+                type="submit"
+                className="send-message-button"
+              >
+                <span>Send a Message</span>
+
+                <FaArrowRight />
+
+              </button>
+
+            </div>
 
           </form>
 

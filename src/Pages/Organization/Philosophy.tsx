@@ -1,49 +1,44 @@
 import React from "react";
 import "./Philosophy.css";
 
+import PageHero from "../../components/PageHero/PageHero";
+import heroImage from "../../assets/home/hero.png";
+
 const Philosophy: React.FC = () => {
   return (
     <div className="philosophy-page">
 
       {/* =========================
-          PAGE HEADER
+          PAGE HERO
       ========================== */}
-      <section className="philosophy-hero">
-        <div className="philosophy-hero-overlay" />
 
-        <div className="philosophy-hero-content">
-          <div>
-            <p className="philosophy-hero-label">
-              Organization
-            </p>
-
-            <h1>Philosophy</h1>
-
-            <p className="philosophy-hero-description">
-              Philosophy of Jamaat-e-Islami Hind.
-            </p>
-          </div>
-        </div>
-      </section>
-
+      <PageHero
+        image={heroImage}
+        title="Philosophy"
+        breadcrumb="Home / Philosophy"
+      />
 
       {/* =========================
           MAIN CONTENT
       ========================== */}
+
       <main className="philosophy-main">
 
         <article className="philosophy-card">
 
+          {/* =========================
+              PHILOSOPHY
+          ========================== */}
+
           <section className="philosophy-section">
 
             <div className="philosophy-section-heading">
-              <p className="philosophy-section-subheading">
-                Organization
-              </p>
 
-              <h2>Philosophy</h2>
+              <h2>
+                Philosophy
+              </h2>
+
             </div>
-
 
             <div className="philosophy-text">
 
@@ -72,7 +67,7 @@ const Philosophy: React.FC = () => {
                   God sent His messengers (Prophets) to convey the truth to
                   humankind, who came to different lands in different periods
                   to propagate and practice the message of Islam. Prophet
-                  Muhammad ( peace be upon him) is the last in the series of
+                  Muhammad (peace be upon him) is the last in the series of
                   such prophets. He delivered the final message in the form of
                   the Quran, the revealed Word of God. Prophet Muhammad (pbuh)
                   set a practical model of Islam through his life and
@@ -172,9 +167,6 @@ const Philosophy: React.FC = () => {
             </div>
 
           </section>
-
-
-         
 
         </article>
 

@@ -1,118 +1,48 @@
-/* =========================================
+/* =====================================================
    STATE ADVISORY COUNCIL PAGE
-========================================= */
+===================================================== */
 
 .advisory-page {
-  min-height: 100vh;
-  background: #f8fafc;
-  color: #374151;
-}
-
-
-/* =========================================
-   HERO
-========================================= */
-
-.advisory-hero {
-  position: relative;
-  overflow: hidden;
-  background: #063561;
-}
-
-.advisory-hero-overlay {
-  position: absolute;
-  inset: 0;
-
-  background: linear-gradient(
-    to right,
-    #042746,
-    #063561,
-    #0b4b82
-  );
-}
-
-.advisory-hero-content {
-  position: relative;
-
   width: 100%;
-  max-width: 1400px;
+  overflow: hidden;
 
-  margin: 0 auto;
-
-  padding: 80px 40px;
+  background: #ffffff;
+  color: #243447;
 }
 
 
-/* =========================================
-   HERO TEXT
-========================================= */
-
-.hero-label {
-  margin: 0 0 16px;
-
-  color: #b9d9f2;
-
-  font-size: 14px;
-
-  font-weight: 700;
-
-  letter-spacing: 0.25em;
-
-  text-transform: uppercase;
-}
-
-.advisory-hero h1 {
-  margin: 0;
-
-  color: #ffffff;
-
-  font-size: clamp(40px, 5vw, 64px);
-
-  line-height: 1.1;
-
-  font-weight: 700;
-}
-
-.hero-description {
-  max-width: 750px;
-
-  margin: 20px 0 0;
-
-  color: #dbeafe;
-
-  font-size: 18px;
-
-  line-height: 1.8;
-}
-
-
-/* =========================================
-   MAIN AREA
-========================================= */
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
 
 .advisory-main {
   width: 100%;
 
-  padding: 70px 7%;
+  padding: 80px 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f6fbfe 100%
+    );
 }
 
 
-/* =========================================
+/* =====================================================
    CONTENT
-========================================= */
+===================================================== */
 
 .advisory-content {
-  width: 100%;
-
-  max-width: 1400px;
+  width: min(1400px, calc(100% - 80px));
 
   margin: 0 auto;
 }
 
 
-/* =========================================
+/* =====================================================
    SECTION HEADING
-========================================= */
+===================================================== */
 
 .advisory-heading {
   margin-bottom: 50px;
@@ -120,19 +50,28 @@
   text-align: center;
 }
 
+
+/* =====================================================
+   SUBHEADING
+===================================================== */
+
 .advisory-subheading {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 
-  color: #063561;
+  color: #1976b9;
 
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 800;
 
-  font-weight: 700;
-
-  letter-spacing: 0.15em;
+  letter-spacing: 2px;
 
   text-transform: uppercase;
 }
+
+
+/* =====================================================
+   MAIN HEADING
+===================================================== */
 
 .advisory-heading h2 {
   max-width: 850px;
@@ -145,17 +84,16 @@
 
   line-height: 1.25;
 
-  font-weight: 700;
+  font-weight: 800;
 }
 
 
-/* =========================================
+/* =====================================================
    HEADING LINE
-========================================= */
+===================================================== */
 
 .heading-line {
   width: 65px;
-
   height: 4px;
 
   margin: 20px auto 0;
@@ -166,9 +104,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    MEMBER GRID
-========================================= */
+===================================================== */
 
 .advisory-grid {
   display: grid;
@@ -179,9 +117,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    MEMBER CARD
-========================================= */
+===================================================== */
 
 .advisory-card {
   position: relative;
@@ -214,9 +152,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    CARD TOP ACCENT
-========================================= */
+===================================================== */
 
 .advisory-card::before {
   content: "";
@@ -227,16 +165,17 @@
   left: 0;
 
   width: 100%;
-
   height: 4px;
 
   background: #063561;
+
+  border-radius: 18px 18px 0 0;
 }
 
 
-/* =========================================
+/* =====================================================
    CARD HOVER
-========================================= */
+===================================================== */
 
 .advisory-card:hover {
   transform: translateY(-8px);
@@ -248,13 +187,12 @@
 }
 
 
-/* =========================================
+/* =====================================================
    IMAGE WRAPPER
-========================================= */
+===================================================== */
 
 .member-image-wrapper {
   width: 150px;
-
   height: 150px;
 
   margin-bottom: 25px;
@@ -263,13 +201,12 @@
 }
 
 
-/* =========================================
+/* =====================================================
    ACTUAL MEMBER IMAGE
-========================================= */
+===================================================== */
 
 .member-image {
   width: 150px;
-
   height: 150px;
 
   display: block;
@@ -287,19 +224,17 @@
 }
 
 
-/* =========================================
+/* =====================================================
    AVATAR PLACEHOLDER
-========================================= */
+===================================================== */
 
 .member-avatar {
   width: 150px;
-
   height: 150px;
 
   display: flex;
 
   align-items: center;
-
   justify-content: center;
 
   border-radius: 50%;
@@ -324,9 +259,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    MEMBER CONTENT
-========================================= */
+===================================================== */
 
 .member-content {
   display: flex;
@@ -339,9 +274,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    MEMBER NAME
-========================================= */
+===================================================== */
 
 .member-content h3 {
   margin: 0;
@@ -356,9 +291,9 @@
 }
 
 
-/* =========================================
+/* =====================================================
    MEMBER ROLE
-========================================= */
+===================================================== */
 
 .member-role {
   display: inline-block;
@@ -381,9 +316,9 @@
 }
 
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+/* =====================================================
+   LARGE TABLET
+===================================================== */
 
 @media (max-width: 1200px) {
 
@@ -394,7 +329,15 @@
 }
 
 
+/* =====================================================
+   TABLET
+===================================================== */
+
 @media (max-width: 900px) {
+
+  .advisory-content {
+    width: min(100% - 50px, 1400px);
+  }
 
   .advisory-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -403,27 +346,94 @@
 }
 
 
-@media (max-width: 1024px) {
+/* =====================================================
+   SMALL TABLET
+===================================================== */
 
-  .advisory-hero-content {
-    padding: 70px 30px;
-  }
+@media (max-width: 700px) {
 
   .advisory-main {
-    padding: 60px 5%;
+    padding: 60px 0;
+  }
+
+  .advisory-content {
+    width: calc(100% - 40px);
+  }
+
+  .advisory-heading {
+    margin-bottom: 40px;
+  }
+
+  .advisory-heading h2 {
+    font-size: 32px;
+  }
+
+  .advisory-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+  }
+
+  .advisory-card {
+    min-height: 310px;
+
+    padding: 28px 18px;
+  }
+
+  .member-image-wrapper {
+    width: 130px;
+    height: 130px;
+
+    margin-bottom: 20px;
+  }
+
+  .member-image,
+  .member-avatar {
+    width: 130px;
+    height: 130px;
+  }
+
+  .member-avatar {
+    font-size: 44px;
+  }
+
+  .member-content h3 {
+    font-size: 17px;
   }
 
 }
 
 
-@media (max-width: 600px) {
+/* =====================================================
+   MOBILE
+===================================================== */
 
-  .advisory-hero-content {
-    padding: 60px 24px;
-  }
+@media (max-width: 550px) {
 
   .advisory-main {
-    padding: 45px 20px;
+    padding: 50px 0;
+  }
+
+  .advisory-content {
+    width: calc(100% - 32px);
+  }
+
+  .advisory-heading {
+    margin-bottom: 35px;
+  }
+
+  .advisory-subheading {
+    font-size: 12px;
+  }
+
+  .advisory-heading h2 {
+    font-size: 28px;
+  }
+
+  .heading-line {
+    width: 55px;
+
+    margin-top: 16px;
   }
 
   .advisory-grid {
@@ -434,42 +444,54 @@
 
   .advisory-card {
     min-height: 320px;
+
+    padding: 30px 20px;
   }
 
 }
 
 
-@media (max-width: 480px) {
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
 
-  .advisory-hero-content {
-    padding: 50px 20px;
-  }
+@media (max-width: 430px) {
 
   .advisory-main {
-    padding: 40px 18px;
+    padding: 45px 0;
+  }
+
+  .advisory-content {
+    width: calc(100% - 28px);
   }
 
   .advisory-heading h2 {
-    font-size: 28px;
+    font-size: 25px;
   }
 
   .member-image-wrapper {
-    width: 135px;
-    height: 135px;
+    width: 125px;
+    height: 125px;
   }
 
   .member-image,
   .member-avatar {
-    width: 135px;
-    height: 135px;
+    width: 125px;
+    height: 125px;
   }
 
   .member-avatar {
-    font-size: 46px;
+    font-size: 42px;
   }
 
   .member-content h3 {
     font-size: 17px;
+  }
+
+  .member-role {
+    font-size: 10px;
+
+    padding: 5px 10px;
   }
 
 }

@@ -1,0 +1,326 @@
+/* =====================================================
+   ZONAL ACTIVITIES CONTENT
+===================================================== */
+
+.zonal-content {
+  width: 100%;
+
+  padding: 60px 20px 70px;
+
+  background: #ffffff;
+}
+
+
+.zonal-container {
+  width: min(1180px, 100%);
+
+  margin: 0 auto;
+}
+
+
+/* =====================================================
+   CARDS GRID
+===================================================== */
+
+.zonal-activities-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 28px;
+
+  width: 100%;
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.zonal-activity-card {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1eaf2;
+
+  box-shadow: 0 8px 25px rgba(6, 53, 97, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.zonal-activity-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: #063561;
+
+  z-index: 2;
+}
+
+
+.zonal-activity-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 15px 35px rgba(6, 53, 97, 0.13);
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.zonal-card-image {
+  width: 100%;
+
+  height: 210px;
+
+  overflow: hidden;
+
+  background: #eef4f8;
+}
+
+
+.zonal-card-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: center;
+
+  transition: transform 0.4s ease;
+}
+
+
+.zonal-activity-card:hover .zonal-card-image img {
+  transform: scale(1.04);
+}
+
+
+/* =====================================================
+   CARD CONTENT
+===================================================== */
+
+.zonal-card-content {
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 22px 25px 25px;
+}
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+.zonal-card-date {
+  margin: 0 0 9px;
+
+  color: #68778a;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   CATEGORY
+===================================================== */
+
+.zonal-card-category {
+  display: inline-flex;
+
+  align-self: flex-start;
+
+  margin-bottom: 15px;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  background: #eef6fb;
+
+  color: #063561;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.7px;
+
+  text-transform: uppercase;
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.zonal-activity-card h3 {
+  margin: 0;
+
+  color: #063561;
+
+  font-size: 21px;
+
+  line-height: 1.4;
+
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.zonal-card-description {
+  margin: 14px 0 0;
+
+  color: #68778a;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =====================================================
+   READ MORE
+===================================================== */
+
+.zonal-read-more {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  width: fit-content;
+
+  margin-top: 20px;
+
+  color: #f44170;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+  text-decoration: none;
+
+  transition:
+    gap 0.25s ease,
+    color 0.25s ease;
+}
+
+
+.zonal-read-more span {
+  font-size: 17px;
+
+  transition: transform 0.25s ease;
+}
+
+
+.zonal-read-more:hover {
+  color: #063561;
+
+  gap: 10px;
+}
+
+
+.zonal-read-more:hover span {
+  transform: translateX(3px);
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+
+  .zonal-activities-grid {
+    grid-template-columns: 1fr;
+
+    max-width: 700px;
+
+    margin: 0 auto;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .zonal-content {
+    padding: 45px 16px 55px;
+  }
+
+  .zonal-activities-grid {
+    gap: 22px;
+  }
+
+  .zonal-card-image {
+    height: 200px;
+  }
+
+  .zonal-card-content {
+    padding: 20px 21px 22px;
+  }
+
+  .zonal-activity-card h3 {
+    font-size: 19px;
+  }
+
+  .zonal-card-description {
+    font-size: 14px;
+  }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 430px) {
+
+  .zonal-card-image {
+    height: 180px;
+  }
+
+  .zonal-card-content {
+    padding: 19px 18px 21px;
+  }
+
+  .zonal-activity-card h3 {
+    font-size: 18px;
+  }
+
+}

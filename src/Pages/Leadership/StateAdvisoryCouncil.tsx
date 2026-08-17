@@ -1,5 +1,32 @@
 import React from "react";
 import "./StateAdvisoryCouncil.css";
+import stateadvisory from "../../assets/hero/Stateadvisory.jpg";
+
+
+import PageHero from "../../components/PageHero/PageHero";
+import heroImage from "../../assets/home/hero.png";
+
+// =========================
+// COUNCIL MEMBER IMAGES
+// =========================
+
+import syedZameeruddin from "../../assets/Leadership/stateadvisory/Syed-Zameeruddin.png";
+import rizwanUrRahman from "../../assets/Leadership/stateadvisory/Rizwan-ur-Rahman-Khan.png";
+import tawfiqAslam from "../../assets/Leadership/stateadvisory/Tawfiq-Aslam-Khan-.png";
+import drSalimKhan from "../../assets/Leadership/stateadvisory/Salim.png";
+import mohammadZafarAnsari from "../../assets/Leadership/stateadvisory/Zafar.png";
+import abdulHaseebBhatkar from "../../assets/Leadership/stateadvisory/Abdulhaseeb.png";
+import javedMakrramSiddiqui from "../../assets/Leadership/stateadvisory/Javed.png";
+import muhammadAbdulJalil from "../../assets/Leadership/stateadvisory/Abdulhaseeb.png";
+import shaikhMateen from "../../assets/Leadership/stateadvisory/mateen.png";
+import mohammadAzharuddin from "../../assets/Leadership/stateadvisory/azar.png";
+import drAnwaarSiddiqui from "../../assets/Leadership/stateadvisory/anwar.png";
+import laeeqAhmedQazi from "../../assets/Leadership/stateadvisory/Laeeq.png"
+import sayyedAzeezMohyuddin from "../../assets/Leadership/stateadvisory/Azeez.png";
+import sheikhAbdulMujeeb from "../../assets/Leadership/stateadvisory/Abdulmujeeb.png";
+import muhammadAslamGhazi from "../../assets/Leadership/stateadvisory/Aslam.png";
+import sohailAmeerShaikh from "../../assets/Leadership/stateadvisory/Ameer.png";
+import mujtabaFarooq from "../../assets/Leadership/stateadvisory/Farooq.png";
 
 interface CouncilMember {
   name: string;
@@ -9,31 +36,31 @@ interface CouncilMember {
 const councilMembers: CouncilMember[] = [
   {
     name: "Syed Zamiruddin Qadri",
-    image: "",
+    image: syedZameeruddin,
   },
   {
     name: "Rizwan ur Rahman Khan",
-    image: "",
+    image: rizwanUrRahman,
   },
   {
     name: "Tawfiq Aslam Khan",
-    image: "",
+    image: tawfiqAslam,
   },
   {
     name: "Dr. Salim Khan",
-    image: "",
+    image: drSalimKhan,
   },
   {
     name: "Mohammad Zafar Ansari",
-    image: "",
+    image: mohammadZafarAnsari,
   },
   {
     name: "Abdul Haseeb Bhatkar",
-    image: "",
+    image: abdulHaseebBhatkar,
   },
   {
     name: "Javed Makrram Siddiqui",
-    image: "",
+    image: javedMakrramSiddiqui,
   },
   {
     name: "Muhammad Abdul Jalil",
@@ -41,39 +68,39 @@ const councilMembers: CouncilMember[] = [
   },
   {
     name: "Shaikh Mateen",
-    image: "",
+    image: shaikhMateen,
   },
   {
     name: "Mohammad Azharuddin",
-    image: "",
+    image: mohammadAzharuddin,
   },
   {
     name: "Dr. Anwaar Siddiqui",
-    image: "",
+    image: drAnwaarSiddiqui,
   },
   {
     name: "Laeeq Ahmed Qazi",
-    image: "",
+    image: laeeqAhmedQazi,
   },
   {
     name: "Sayyed Azeez Mohyuddin",
-    image: "",
+    image: sayyedAzeezMohyuddin,
   },
   {
     name: "Sheikh Abdul Mujeeb",
-    image: "",
+    image: sheikhAbdulMujeeb,
   },
   {
     name: "Muhammad Aslam Ghazi",
-    image: "",
+    image: muhammadAslamGhazi,
   },
   {
     name: "Sohail Ameer Shaikh",
-    image: "",
+    image: sohailAmeerShaikh,
   },
   {
     name: "Mujtaba Farooq",
-    image: "",
+    image: mujtabaFarooq,
   },
 ];
 
@@ -84,29 +111,27 @@ const StateAdvisoryCouncil: React.FC = () => {
       {/* =========================
           PAGE HERO
       ========================== */}
-      <section className="advisory-hero">
-        <div className="advisory-hero-overlay" />
 
-        <div className="advisory-hero-content">
-          <p className="hero-label">Leadership</p>
-
-          <h1>State Advisory Council</h1>
-
-          <p className="hero-description">
-            Members of JIH MH State Advisory Council
-          </p>
-        </div>
-      </section>
-
+      <PageHero
+      
+        title="State Advisory Council"
+        breadcrumb="Home / State Advisory Council"
+        alt="Jamaat-e-Islami Hind Maharashtra State Advisory Council"
+         heroImage={stateadvisory}
+      />
 
       {/* =========================
           MAIN CONTENT
       ========================== */}
+
       <main className="advisory-main">
 
         <section className="advisory-content">
 
-          {/* Section Heading */}
+          {/* =========================
+              SECTION HEADING
+          ========================== */}
+
           <div className="advisory-heading">
 
             <p className="advisory-subheading">
@@ -121,37 +146,47 @@ const StateAdvisoryCouncil: React.FC = () => {
 
           </div>
 
-
           {/* =========================
               MEMBER CARDS
           ========================== */}
+
           <div className="advisory-grid">
 
             {councilMembers.map((member, index) => (
+
               <article
                 className="advisory-card"
                 key={`${member.name}-${index}`}
               >
 
-                {/* Image */}
+                {/* =========================
+                    MEMBER IMAGE
+                ========================== */}
+
                 <div className="member-image-wrapper">
 
                   {member.image ? (
+
                     <img
                       src={member.image}
                       alt={member.name}
                       className="member-image"
                     />
+
                   ) : (
+
                     <div className="member-avatar">
                       {member.name.charAt(0).toUpperCase()}
                     </div>
+
                   )}
 
                 </div>
 
+                {/* =========================
+                    MEMBER INFORMATION
+                ========================== */}
 
-                {/* Member Information */}
                 <div className="member-content">
 
                   <h3>
@@ -165,6 +200,7 @@ const StateAdvisoryCouncil: React.FC = () => {
                 </div>
 
               </article>
+
             ))}
 
           </div>

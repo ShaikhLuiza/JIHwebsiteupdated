@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import "./MediaCoverage.css";
 
+import PageHero from "../../components/PageHero/PageHero";
+
+import heroImage from "../../assets/home/hero.png";
+
 import coverage1 from "../../assets/MediaCoverage/cover1.jpeg";
 import coverage2 from "../../assets/MediaCoverage/cover2.jpg";
 import coverage3 from "../../assets/MediaCoverage/cover3.jpg";
@@ -9,6 +13,11 @@ import coverage5 from "../../assets/MediaCoverage/cover5.jpg";
 import coverage6 from "../../assets/MediaCoverage/cover6.jpg";
 import coverage7 from "../../assets/MediaCoverage/cover7.jpg";
 import coverage8 from "../../assets/MediaCoverage/cover8.jpg";
+
+
+/* =====================================================
+   MEDIA COVERAGE IMAGES
+===================================================== */
 
 const mediaImages = [
   coverage1,
@@ -21,42 +30,55 @@ const mediaImages = [
   coverage8,
 ];
 
+
 const MediaCoverage: React.FC = () => {
+
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedImage, setSelectedImage] = useState<number | null>(null);
+
+  const [selectedImage, setSelectedImage] =
+    useState<number | null>(null);
+
 
   const imagesPerPage = 6;
 
-  const totalPages = Math.ceil(mediaImages.length / imagesPerPage);
-
-  const startIndex = (currentPage - 1) * imagesPerPage;
-
-  const currentImages = mediaImages.slice(
-    startIndex,
-    startIndex + imagesPerPage
+  const totalPages = Math.ceil(
+    mediaImages.length / imagesPerPage
   );
 
-  /* =========================
+  const startIndex =
+    (currentPage - 1) * imagesPerPage;
+
+  const currentImages =
+    mediaImages.slice(
+      startIndex,
+      startIndex + imagesPerPage
+    );
+
+
+  /* =====================================================
      OPEN IMAGE
-  ========================== */
+  ===================================================== */
 
   const openImage = (index: number) => {
     setSelectedImage(index);
   };
 
-  /* =========================
+
+  /* =====================================================
      CLOSE IMAGE
-  ========================== */
+  ===================================================== */
 
   const closeImage = () => {
     setSelectedImage(null);
   };
 
-  /* =========================
+
+  /* =====================================================
      NEXT IMAGE
-  ========================== */
+  ===================================================== */
 
   const nextImage = () => {
+
     if (selectedImage === null) return;
 
     setSelectedImage(
@@ -66,11 +88,13 @@ const MediaCoverage: React.FC = () => {
     );
   };
 
-  /* =========================
+
+  /* =====================================================
      PREVIOUS IMAGE
-  ========================== */
+  ===================================================== */
 
   const previousImage = () => {
+
     if (selectedImage === null) return;
 
     setSelectedImage(
@@ -80,11 +104,13 @@ const MediaCoverage: React.FC = () => {
     );
   };
 
-  /* =========================
+
+  /* =====================================================
      PAGE NAVIGATION
-  ========================== */
+  ===================================================== */
 
   const goToPage = (page: number) => {
+
     setCurrentPage(page);
 
     window.scrollTo({
@@ -93,51 +119,43 @@ const MediaCoverage: React.FC = () => {
     });
   };
 
+
   const goToPreviousPage = () => {
+
     if (currentPage > 1) {
       goToPage(currentPage - 1);
     }
   };
 
+
   const goToNextPage = () => {
+
     if (currentPage < totalPages) {
       goToPage(currentPage + 1);
     }
   };
 
+
   return (
     <div className="media-coverage-page">
 
-      {/* =========================
-          PAGE HEADER
-      ========================== */}
 
-      <section className="media-coverage-hero">
-        <div className="media-coverage-hero-overlay" />
+      {/* =================================================
+          COMMON PAGE HERO
+      ================================================= */}
 
-        <div className="media-coverage-hero-content">
-          <div>
-            <p className="hero-label">
-              Media
-            </p>
-
-            <h1>
-              Media Coverage
-            </h1>
-
-            <p className="hero-description">
-              Explore media coverage and publications highlighting
-              the activities and initiatives of Jamaat-e-Islami Hind,
-              Maharashtra.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={heroImage}
+        
+        title="Media Coverage"
+        breadcrumb="Home / Media Coverage"
+        alt="Jamaat-e-Islami Hind Maharashtra"
+      />
 
 
-      {/* =========================
+      {/* =================================================
           MAIN CONTENT
-      ========================== */}
+      ================================================= */}
 
       <main className="media-coverage-main">
 
@@ -145,39 +163,33 @@ const MediaCoverage: React.FC = () => {
 
           <section className="media-coverage-section">
 
-            {/* =========================
+
+            {/* =================================================
                 SECTION HEADING
-            ========================== */}
+            ================================================= */}
 
-            <div className="section-heading">
+        
 
-              <p className="section-subheading">
-                News &amp; Publications
-              </p>
-
-              <h2>
-                Media Coverage
-              </h2>
-
-            </div>
-
-
-            {/* =========================
+            {/* =================================================
                 IMAGE GRID
-            ========================== */}
+            ================================================= */}
 
             <div className="media-coverage-grid">
 
               {currentImages.map((image, index) => {
 
-                const actualIndex = startIndex + index;
+                const actualIndex =
+                  startIndex + index;
 
                 return (
+
                   <button
                     type="button"
                     className="media-coverage-image-card"
                     key={actualIndex}
-                    onClick={() => openImage(actualIndex)}
+                    onClick={() =>
+                      openImage(actualIndex)
+                    }
                     aria-label={`Open media coverage image ${
                       actualIndex + 1
                     }`}
@@ -191,24 +203,32 @@ const MediaCoverage: React.FC = () => {
                     />
 
                     <div className="image-overlay">
+
                       <span>
                         View Image
                       </span>
+
                     </div>
 
                   </button>
+
                 );
+
               })}
 
             </div>
 
 
-            {/* =========================
-                PAGE PAGINATION
-            ========================== */}
+            {/* =================================================
+                PAGINATION
+            ================================================= */}
 
             {totalPages > 1 && (
+
               <div className="media-pagination">
+
+
+                {/* PREVIOUS */}
 
                 <button
                   type="button"
@@ -216,21 +236,33 @@ const MediaCoverage: React.FC = () => {
                   onClick={goToPreviousPage}
                   disabled={currentPage === 1}
                 >
-                  <span>←</span>
+
+                  <span>
+                    ←
+                  </span>
+
                   Previous
+
                 </button>
 
+
+                {/* PAGE NUMBERS */}
 
                 <div className="pagination-pages">
 
                   {Array.from(
-                    { length: totalPages },
+                    {
+                      length: totalPages,
+                    },
                     (_, index) => index + 1
                   ).map((page) => (
+
                     <button
                       type="button"
                       key={page}
-                      onClick={() => goToPage(page)}
+                      onClick={() =>
+                        goToPage(page)
+                      }
                       className={`pagination-number ${
                         currentPage === page
                           ? "active"
@@ -239,22 +271,33 @@ const MediaCoverage: React.FC = () => {
                     >
                       {page}
                     </button>
+
                   ))}
 
                 </div>
 
 
+                {/* NEXT */}
+
                 <button
                   type="button"
                   className="pagination-button"
                   onClick={goToNextPage}
-                  disabled={currentPage === totalPages}
+                  disabled={
+                    currentPage === totalPages
+                  }
                 >
+
                   Next
-                  <span>→</span>
+
+                  <span>
+                    →
+                  </span>
+
                 </button>
 
               </div>
+
             )}
 
           </section>
@@ -264,17 +307,19 @@ const MediaCoverage: React.FC = () => {
       </main>
 
 
-      {/* =========================
+      {/* =================================================
           IMAGE LIGHTBOX
-      ========================== */}
+      ================================================= */}
 
       {selectedImage !== null && (
+
         <div
           className="media-lightbox"
           onClick={closeImage}
         >
 
-          {/* Close */}
+
+          {/* CLOSE */}
 
           <button
             type="button"
@@ -286,14 +331,17 @@ const MediaCoverage: React.FC = () => {
           </button>
 
 
-          {/* Previous */}
+          {/* PREVIOUS */}
 
           <button
             type="button"
             className="lightbox-arrow lightbox-prev"
             onClick={(event) => {
+
               event.stopPropagation();
+
               previousImage();
+
             }}
             aria-label="Previous image"
           >
@@ -301,11 +349,13 @@ const MediaCoverage: React.FC = () => {
           </button>
 
 
-          {/* Image */}
+          {/* IMAGE */}
 
           <div
             className="lightbox-image-container"
-            onClick={(event) => event.stopPropagation()}
+            onClick={(event) =>
+              event.stopPropagation()
+            }
           >
 
             <img
@@ -317,20 +367,24 @@ const MediaCoverage: React.FC = () => {
             />
 
             <p className="lightbox-counter">
-              {selectedImage + 1} / {mediaImages.length}
+              {selectedImage + 1} /{" "}
+              {mediaImages.length}
             </p>
 
           </div>
 
 
-          {/* Next */}
+          {/* NEXT */}
 
           <button
             type="button"
             className="lightbox-arrow lightbox-next"
             onClick={(event) => {
+
               event.stopPropagation();
+
               nextImage();
+
             }}
             aria-label="Next image"
           >
@@ -338,10 +392,12 @@ const MediaCoverage: React.FC = () => {
           </button>
 
         </div>
+
       )}
 
     </div>
   );
 };
+
 
 export default MediaCoverage;
