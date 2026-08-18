@@ -126,7 +126,7 @@ const ZonalActivityDetail: React.FC = () => {
 
       <PageHero
         title="Zonal Activity"
-        label="Zonal Activities"
+     
         breadcrumb={`Home / Zonal Activities / ${activity.date}`}
       />
 

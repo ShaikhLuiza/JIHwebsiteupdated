@@ -1,12 +1,13 @@
 /* =====================================================
    COMMON PAGE HERO
-   Used by History, Ideology, Philosophy, etc.
+   Used by History, Ideology, Philosophy, Legacy,
+   Values, Objective & Methodology, etc.
 ===================================================== */
 
 .page-hero {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 380px;
 
   overflow: hidden;
 
@@ -16,6 +17,7 @@
 
 /* =====================================================
    HERO BACKGROUND IMAGE
+   Image remains visible on ALL screen sizes
 ===================================================== */
 
 .page-hero-bg {
@@ -34,8 +36,8 @@
 
 
 /* =====================================================
-   HERO OVERLAY
-   Same overlaybg.png used in History
+   DESKTOP OVERLAY
+   Uses overlaybg.png on desktop
 ===================================================== */
 
 .page-hero-overlay {
@@ -80,9 +82,10 @@
 
 
 .page-hero-content > div {
+  width: 100%;
   max-width: 620px;
 
-  padding-bottom: 10px;
+  padding: 15px 0;
 }
 
 
@@ -91,11 +94,11 @@
 ===================================================== */
 
 .page-hero-label {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
 
   color: #f44170;
 
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
 
   letter-spacing: 2px;
@@ -113,11 +116,31 @@
 
   color: #ffffff;
 
-  font-size: clamp(48px, 5vw, 68px);
+  font-size: clamp(40px, 5vw, 58px);
 
-  line-height: 1.05;
+  line-height: 1.08;
 
   font-weight: 800;
+
+  overflow-wrap: break-word;
+}
+
+
+/* =====================================================
+   HERO BREADCRUMB
+===================================================== */
+
+.page-hero-breadcrumb {
+  margin: 9px 0 0;
+
+  color: rgba(255, 255, 255, 0.88);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  letter-spacing: 0.3px;
+
+  line-height: 1.5;
 }
 
 
@@ -128,75 +151,236 @@
 .page-hero-description {
   max-width: 570px;
 
-  margin: 22px 0 0;
+  margin: 14px 0 0;
 
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
 
-  font-size: 17px;
+  font-size: 15px;
 
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 
 /* =====================================================
    TABLET
+   Keep image + replace overlay image with gradient
 ===================================================== */
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
 
   .page-hero {
-    height: 500px;
+    height: 280px;
   }
+
+
+  /* -----------------------------------------------
+     BACKGROUND IMAGE
+     Keep the image visible
+  ----------------------------------------------- */
+
+  .page-hero-bg {
+    display: block;
+
+    object-position: center center;
+  }
+
+
+  /* -----------------------------------------------
+     GRADIENT OVER IMAGE
+     overlaybg.png removed
+  ----------------------------------------------- */
 
   .page-hero-overlay {
-    width: 62%;
+    width: 100%;
+    height: 100%;
+
+    background-image: linear-gradient(
+      90deg,
+      rgba(6, 53, 97, 0.96) 0%,
+      rgba(6, 53, 97, 0.88) 35%,
+      rgba(6, 53, 97, 0.68) 65%,
+      rgba(6, 53, 97, 0.42) 100%
+    );
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    opacity: 1;
   }
 
+
+  /* -----------------------------------------------
+     CONTENT
+  ----------------------------------------------- */
+
   .page-hero-content {
-    padding: 0 30px;
+    width: calc(100% - 50px);
   }
+
+
+  .page-hero-content > div {
+    max-width: 600px;
+  }
+
+
+  .page-hero-content h1 {
+    font-size: 46px;
+  }
+
+
+  .page-hero-description {
+    max-width: 520px;
+
+    font-size: 15px;
+  }
+
 }
 
 
 /* =====================================================
    MOBILE
+   Image + blue gradient overlay
 ===================================================== */
 
 @media (max-width: 700px) {
 
   .page-hero {
-    height: 580px;
+    height: 260px;
+
+    background: #063561;
   }
+
+
+  /* -----------------------------------------------
+     KEEP BACKGROUND IMAGE
+  ----------------------------------------------- */
+
+  .page-hero-bg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    /*
+      Slightly focus the image toward the center
+      so important content remains visible.
+    */
+    object-position: center center;
+  }
+
+
+  /* -----------------------------------------------
+     BLUE GRADIENT OVER IMAGE
+  ----------------------------------------------- */
 
   .page-hero-overlay {
     width: 100%;
+    height: 100%;
 
-    background-size: 100% 100%;
+    /*
+      Strong blue on the left for text readability,
+      gradually becoming transparent toward the right
+      so the background image remains visible.
+    */
+
+    background-image: linear-gradient(
+      90deg,
+      rgba(6, 53, 97, 0.97) 0%,
+      rgba(6, 53, 97, 0.90) 35%,
+      rgba(6, 53, 97, 0.68) 65%,
+      rgba(6, 53, 97, 0.40) 100%
+    );
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    opacity: 1;
   }
 
+
+  /* -----------------------------------------------
+     CONTENT
+  ----------------------------------------------- */
+
   .page-hero-content {
-    width: min(100% - 40px, 1180px);
+    width: calc(100% - 32px);
+
+    height: 100%;
 
     padding: 0;
   }
 
+
   .page-hero-content > div {
-    max-width: 90%;
+    max-width: 100%;
+
+    padding: 8px 0;
   }
+
+
+  /* -----------------------------------------------
+     LABEL
+  ----------------------------------------------- */
 
   .page-hero-label {
-    font-size: 12px;
+    margin-bottom: 7px;
+
+    color: #f44170;
+
+    font-size: 10px;
+
+    letter-spacing: 1.6px;
   }
+
+
+  /* -----------------------------------------------
+     TITLE
+  ----------------------------------------------- */
 
   .page-hero-content h1 {
-    font-size: 44px;
+    color: #ffffff;
+
+    font-size: clamp(34px, 9vw, 42px);
+
+    line-height: 1.08;
   }
+
+
+  /* -----------------------------------------------
+     BREADCRUMB
+  ----------------------------------------------- */
+
+  .page-hero-breadcrumb {
+    margin-top: 7px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+  }
+
+
+  /* -----------------------------------------------
+     DESCRIPTION
+  ----------------------------------------------- */
 
   .page-hero-description {
-    font-size: 16px;
+    max-width: 100%;
 
-    line-height: 1.7;
+    margin-top: 10px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    line-height: 1.5;
   }
+
 }
 
 
@@ -207,26 +391,151 @@
 @media (max-width: 430px) {
 
   .page-hero {
-    height: 540px;
+    height: 240px;
   }
+
+
+  /* Keep image visible */
+
+  .page-hero-bg {
+    object-position: center center;
+  }
+
+
+  /* Stronger gradient for smaller screen */
+
+  .page-hero-overlay {
+    background-image: linear-gradient(
+      90deg,
+      rgba(6, 53, 97, 0.98) 0%,
+      rgba(6, 53, 97, 0.92) 40%,
+      rgba(6, 53, 97, 0.70) 70%,
+      rgba(6, 53, 97, 0.42) 100%
+    );
+  }
+
 
   .page-hero-content {
-    width: calc(100% - 40px);
+    width: calc(100% - 24px);
   }
+
+
+  .page-hero-content > div {
+    padding: 6px 0;
+  }
+
+
+  /* -----------------------------------------------
+     LABEL
+  ----------------------------------------------- */
+
+  .page-hero-label {
+    margin-bottom: 6px;
+
+    font-size: 9px;
+
+    letter-spacing: 1.4px;
+  }
+
+
+  /* -----------------------------------------------
+     TITLE
+  ----------------------------------------------- */
 
   .page-hero-content h1 {
-    font-size: 38px;
+    color: #ffffff;
+
+    font-size: 32px;
+
+    line-height: 1.08;
   }
+
+
+  /* -----------------------------------------------
+     BREADCRUMB
+  ----------------------------------------------- */
+
+  .page-hero-breadcrumb {
+    margin-top: 6px;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 11px;
+  }
+
+
+  /* -----------------------------------------------
+     DESCRIPTION
+  ----------------------------------------------- */
 
   .page-hero-description {
-    font-size: 15px;
+    margin-top: 8px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    line-height: 1.5;
   }
+
 }
 
-.page-hero-breadcrumb {
-  margin-top: 12px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.3px;
+
+/* =====================================================
+   EXTRA SMALL DEVICES
+===================================================== */
+
+@media (max-width: 350px) {
+
+  .page-hero {
+    height: 220px;
+  }
+
+
+  /* Keep image */
+
+  .page-hero-bg {
+    object-position: center center;
+  }
+
+
+  /* Gradient remains over image */
+
+  .page-hero-overlay {
+    background-image: linear-gradient(
+      90deg,
+      rgba(6, 53, 97, 0.98) 0%,
+      rgba(6, 53, 97, 0.93) 45%,
+      rgba(6, 53, 97, 0.72) 75%,
+      rgba(6, 53, 97, 0.45) 100%
+    );
+  }
+
+
+  .page-hero-content {
+    width: calc(100% - 20px);
+  }
+
+
+  .page-hero-content h1 {
+    font-size: 29px;
+  }
+
+
+  .page-hero-label {
+    font-size: 8px;
+
+    letter-spacing: 1.2px;
+  }
+
+
+  .page-hero-breadcrumb {
+    font-size: 10px;
+  }
+
+
+  .page-hero-description {
+    font-size: 11px;
+  }
+
 }

@@ -730,3 +730,23 @@
   }
 
 }
+/* =====================================================
+   NON-CLICKABLE FOOTER ITEM
+   Publications
+===================================================== */
+
+.footer-non-clickable {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: inherit;
+
+  cursor: default;
+}
+
+.footer-non-clickable .footer-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

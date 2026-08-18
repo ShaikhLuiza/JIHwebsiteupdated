@@ -18,7 +18,6 @@ const Footer: React.FC = () => {
 
   /*
    * Scroll to top whenever the footer/navigation route changes.
-   * This ensures pages opened from the footer start from the top.
    */
   React.useEffect(() => {
     window.scrollTo({
@@ -140,9 +139,20 @@ const Footer: React.FC = () => {
                   Media
                 </FooterLink>
 
-                <FooterLink to="/publications/shodhan">
-                  Publications
-                </FooterLink>
+
+                {/* =============================================
+                    PUBLICATIONS - NON CLICKABLE
+                ============================================= */}
+                <li className="footer-non-clickable">
+                  <span className="footer-link-arrow">
+                    →
+                  </span>
+
+                  <span>
+                    Publications
+                  </span>
+                </li>
+
 
                 <FooterLink to="/contact">
                   Contact

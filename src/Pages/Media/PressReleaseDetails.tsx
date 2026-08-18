@@ -12,6 +12,7 @@ import PageHero from "../../components/PageHero/PageHero";
 
 import "./PressReleaseDetails.css";
 
+
 /* =========================================================
    HERO IMAGE MAP
 ========================================================= */
@@ -49,36 +50,19 @@ const PressReleaseDetails: React.FC = () => {
     return (
       <div className="press-release-details-page">
 
-        {/* HERO */}
+        {/* =====================================================
+            HERO
+        ===================================================== */}
 
         <PageHero
           title="Press Release"
-         
+          breadcrumb="Home / Press Release"
         />
 
 
-        {/* TEXT-ONLY BREADCRUMB */}
-
-        <div className="press-details-breadcrumb">
-
-          <div className="press-details-breadcrumb-inner">
-
-            <Link to="/">
-              Home
-            </Link>
-
-            <span>/</span>
-
-            <Link to="/media/press-releases">
-              Press Release
-            </Link>
-
-          </div>
-
-        </div>
-
-
-        {/* CONTENT */}
+        {/* =====================================================
+            CONTENT
+        ===================================================== */}
 
         <main className="press-details-content">
 
@@ -143,37 +127,8 @@ const PressReleaseDetails: React.FC = () => {
 
       <PageHero
         title="Press Release"
-       
+        breadcrumb={`Home / Press Release / ${release.title}`}
       />
-
-
-      {/* =====================================================
-          TEXT-ONLY BREADCRUMB
-      ===================================================== */}
-
-      <div className="press-details-breadcrumb">
-
-        <div className="press-details-breadcrumb-inner">
-
-          <Link to="/">
-            Home
-          </Link>
-
-          <span>/</span>
-
-          <Link to="/media/press-releases">
-            Press Release
-          </Link>
-
-          <span>/</span>
-
-          <span className="breadcrumb-current">
-            {release.title}
-          </span>
-
-        </div>
-
-      </div>
 
 
       {/* =====================================================

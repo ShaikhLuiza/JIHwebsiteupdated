@@ -46,13 +46,18 @@ const Navbar: React.FC = () => {
 
   // =====================================================
   // DESKTOP LINK CLASS
+  // Active item gets underline
   // =====================================================
 
   const desktopLinkClass = (active: boolean) =>
-    `px-4 py-7 text-sm font-semibold transition-colors ${
+    `relative px-4 py-7 text-sm font-semibold transition-colors ${
       active
         ? "bg-[#eef5fa] text-[#063561]"
         : "text-gray-700 hover:bg-[#eef5fa] hover:text-[#063561]"
+    } ${
+      active
+        ? "after:absolute after:bottom-0 after:left-4 after:right-4 after:h-[3px] after:rounded-full after:bg-[#063561] after:content-['']"
+        : ""
     }`;
 
   // =====================================================
@@ -291,9 +296,9 @@ const Navbar: React.FC = () => {
           <Link
             to="/contact"
             onClick={closeMenus}
-            className={`ml-3 rounded-md px-5 py-3 text-sm font-semibold ${
+            className={`relative ml-3 rounded-md px-5 py-3 text-sm font-semibold ${
               isActive("/contact")
-                ? "ring-2 ring-[#063561] ring-offset-2"
+                ? "after:absolute after:-bottom-1 after:left-5 after:right-5 after:h-[3px] after:rounded-full after:bg-[#063561] after:content-['']"
                 : ""
             }`}
             style={{
@@ -371,9 +376,9 @@ const Navbar: React.FC = () => {
             <Link
               to="/"
               onClick={closeMenus}
-              className={`block border-b border-gray-100 py-4 ${
+              className={`relative block border-b border-gray-100 py-4 ${
                 isActive("/")
-                  ? "font-bold text-[#063561]"
+                  ? "font-bold text-[#063561] after:absolute after:bottom-0 after:left-0 after:h-[3px] after:w-12 after:rounded-full after:bg-[#063561] after:content-['']"
                   : "font-semibold text-gray-700"
               }`}
             >
@@ -591,9 +596,9 @@ const Navbar: React.FC = () => {
             <Link
               to="/contact"
               onClick={closeMenus}
-              className={`mt-4 block rounded-md px-5 py-3 text-center font-semibold text-white ${
+              className={`relative mt-4 block rounded-md px-5 py-3 text-center font-semibold text-white ${
                 isActive("/contact")
-                  ? "ring-2 ring-[#063561] ring-offset-2"
+                  ? "after:absolute after:-bottom-1 after:left-1/2 after:h-[3px] after:w-12 after:-translate-x-1/2 after:rounded-full after:bg-[#063561] after:content-['']"
                   : ""
               }`}
               style={{
@@ -648,10 +653,14 @@ const DesktopDropdown: React.FC<DesktopDropdownProps> = ({
             onOpen();
           }
         }}
-        className={`flex items-center gap-1 px-4 py-7 text-sm font-semibold ${
+        className={`relative flex items-center gap-1 px-4 py-7 text-sm font-semibold ${
           isActive
             ? "bg-[#eef5fa] text-[#063561]"
             : "text-gray-700 hover:bg-[#eef5fa] hover:text-[#063561]"
+        } ${
+          isActive
+            ? "after:absolute after:bottom-0 after:left-4 after:right-4 after:h-[3px] after:rounded-full after:bg-[#063561] after:content-['']"
+            : ""
         }`}
       >
         {title}
@@ -704,10 +713,14 @@ const DropdownLink: React.FC<DropdownLinkProps> = ({
     <Link
       to={to}
       onClick={onClick}
-      className={`block px-5 py-3 text-sm ${
+      className={`relative block px-5 py-3 text-sm ${
         active
           ? "bg-[#eef5fa] font-semibold text-[#063561]"
           : "font-medium text-gray-700 hover:bg-[#eef5fa] hover:text-[#063561]"
+      } ${
+        active
+          ? "before:absolute before:bottom-0 before:left-5 before:right-5 before:h-[2px] before:rounded-full before:bg-[#063561] before:content-['']"
+          : ""
       }`}
     >
       {children}
@@ -763,8 +776,12 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
 }) => {
   return (
     <div
-      className={`border-b border-gray-100 ${
+      className={`relative border-b border-gray-100 ${
         active ? "bg-[#f8fbfd]" : ""
+      } ${
+        active
+          ? "after:absolute after:bottom-0 after:left-0 after:h-[3px] after:w-12 after:rounded-full after:bg-[#063561] after:content-['']"
+          : ""
       }`}
     >
       <button
@@ -853,15 +870,14 @@ const MobileLink: React.FC<MobileLinkProps> = ({
   onClick,
   children,
 }) => {
-
-  // IMPORTANT:
-  // This class is defined HERE.
-  // It is NOT dependent on a function inside Navbar.
-
-  const linkClass = `block py-2.5 text-sm ${
+  const linkClass = `relative block py-2.5 text-sm ${
     active
       ? "font-semibold text-[#063561]"
       : "text-gray-600 hover:text-[#063561]"
+  } ${
+    active
+      ? "after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-8 after:rounded-full after:bg-[#063561] after:content-['']"
+      : ""
   }`;
 
   return (

@@ -16,9 +16,9 @@ const Contact: React.FC = () => {
   return (
     <div className="contact-page">
 
-      {/* =================================================
+      {/* =====================================================
           PAGE HERO
-      ================================================= */}
+      ===================================================== */}
 
       <PageHero
         image={heroImage}
@@ -28,15 +28,15 @@ const Contact: React.FC = () => {
       />
 
 
-      {/* =================================================
+      {/* =====================================================
           MAIN CONTENT
-      ================================================= */}
+      ===================================================== */}
 
       <main className="contact-main">
 
-        {/* =================================================
+        {/* =====================================================
             INTRO
-        ================================================= */}
+        ===================================================== */}
 
         <section className="contact-intro">
 
@@ -58,9 +58,9 @@ const Contact: React.FC = () => {
         </section>
 
 
-        {/* =================================================
-            CONTACT + MAP
-        ================================================= */}
+        {/* =====================================================
+            CONTACT INFORMATION + MAP
+        ===================================================== */}
 
         <section className="contact-location-section">
 
@@ -74,7 +74,7 @@ const Contact: React.FC = () => {
 
             <div className="contact-info-card">
 
-              <div className="contact-icon">
+              <div className="contact-icon location-icon">
                 <FaMapMarkerAlt />
               </div>
 
@@ -105,7 +105,7 @@ const Contact: React.FC = () => {
 
             <div className="contact-info-card">
 
-              <div className="contact-icon">
+              <div className="contact-icon phone-icon">
                 <FaPhoneAlt />
               </div>
 
@@ -136,7 +136,7 @@ const Contact: React.FC = () => {
 
             <div className="contact-info-card">
 
-              <div className="contact-icon">
+              <div className="contact-icon email-icon">
                 <FaEnvelope />
               </div>
 
@@ -197,7 +197,6 @@ const Contact: React.FC = () => {
 
             </div>
 
-
             <div className="map-wrapper">
 
               <iframe
@@ -205,7 +204,7 @@ const Contact: React.FC = () => {
                 src="https://www.google.com/maps?q=18.972889,72.8280543&z=17&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
+              />
 
             </div>
 
@@ -214,9 +213,9 @@ const Contact: React.FC = () => {
         </section>
 
 
-        {/* =================================================
+        {/* =====================================================
             MESSAGE SECTION
-        ================================================= */}
+        ===================================================== */}
 
         <section className="message-section">
 
@@ -242,105 +241,131 @@ const Contact: React.FC = () => {
 
 
           {/* =================================================
-              CONTACT FORM
+              FORM CARD
           ================================================= */}
 
-          <form
-            className="contact-form"
-            onSubmit={(event) => event.preventDefault()}
-          >
+          <div className="contact-form-card">
 
-            {/* NAME + EMAIL */}
+            <div className="form-card-top">
 
-            <div className="form-row">
+              <div>
+                <span className="form-small-label">
+                  GET IN TOUCH
+                </span>
+
+                <h3>
+                  How can we help you?
+                </h3>
+              </div>
+
+              <div className="form-decoration">
+                <FaEnvelope />
+              </div>
+
+            </div>
+
+
+            <form
+              className="contact-form"
+              onSubmit={(event) => event.preventDefault()}
+            >
+
+              {/* NAME + EMAIL */}
+
+              <div className="form-row">
+
+                <div className="form-group">
+
+                  <label htmlFor="name">
+                    Your Name
+                  </label>
+
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                  />
+
+                </div>
+
+
+                <div className="form-group">
+
+                  <label htmlFor="email">
+                    Email Address
+                  </label>
+
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                  />
+
+                </div>
+
+              </div>
+
+
+              {/* SUBJECT */}
 
               <div className="form-group">
 
-                <label htmlFor="name">
-                  Your Name
+                <label htmlFor="subject">
+                  Subject
                 </label>
 
                 <input
                   type="text"
-                  id="name"
-                  name="name"
-                  placeholder="Enter your name"
+                  id="subject"
+                  name="subject"
+                  placeholder="What is your message about?"
                 />
 
               </div>
 
+
+              {/* MESSAGE */}
 
               <div className="form-group">
 
-                <label htmlFor="email">
-                  Email Address
+                <label htmlFor="message">
+                  Your Message
                 </label>
 
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="Enter your email address"
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={7}
+                  placeholder="Write your message here..."
                 />
 
               </div>
 
-            </div>
 
+              {/* SUBMIT */}
 
-            {/* SUBJECT */}
+              <div className="form-submit">
 
-            <div className="form-group">
+                <button
+                  type="submit"
+                  className="send-message-button"
+                >
 
-              <label htmlFor="subject">
-                Subject
-              </label>
+                  <span>
+                    Send a Message
+                  </span>
 
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                placeholder="What is your message about?"
-              />
+                  <FaArrowRight />
 
-            </div>
+                </button>
 
+              </div>
 
-            {/* MESSAGE */}
+            </form>
 
-            <div className="form-group">
-
-              <label htmlFor="message">
-                Your Message
-              </label>
-
-              <textarea
-                id="message"
-                name="message"
-                rows={7}
-                placeholder="Write your message here..."
-              ></textarea>
-
-            </div>
-
-
-            {/* SUBMIT */}
-
-            <div className="form-submit">
-
-              <button
-                type="submit"
-                className="send-message-button"
-              >
-                <span>Send a Message</span>
-
-                <FaArrowRight />
-
-              </button>
-
-            </div>
-
-          </form>
+          </div>
 
         </section>
 
